@@ -1,0 +1,89 @@
+{
+  "projectType": "frontend",
+  "projectName": "Casa Rural JORCANVI",
+  "projectDescription": "A sustainable rural house tourism website for Asturias, Spain, featuring gallery, booking calendar, and contact information.",
+  "theme": "palm",
+  "primaryColor": "#2d7a3e",
+  "lightColor": "#f4a261",
+  "darkColor": "#1f5a2c",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "features",
+              "quick-start"
+            ]
+          },
+          {
+            "group": "Development Guide",
+            "pages": [
+              "development/project-structure",
+              "development/setup",
+              "development/customization"
+            ]
+          },
+          {
+            "group": "Components",
+            "pages": [
+              "components/html-structure",
+              "components/css-styling",
+              "components/javascript-functionality",
+              "components/gallery-system",
+              "components/booking-calendar"
+            ]
+          },
+          {
+            "group": "Deployment",
+            "pages": [
+              "deployment/hosting-options",
+              "deployment/github-pages",
+              "deployment/custom-domain"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Reference",
+        "groups": [
+          {
+            "group": "Code Reference",
+            "pages": [
+              "reference/css-variables",
+              "reference/javascript-api",
+              "reference/data-structure"
+            ]
+          },
+          {
+            "group": "Resources",
+            "pages": [
+              "resources/academic-project",
+              "resources/credits"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Responsive design with mobile hamburger menu",
+    "Dynamic image gallery with category filtering",
+    "Interactive booking availability calendar",
+    "Smooth scroll navigation and animations",
+    "Sustainability-focused branding with eco-friendly theme",
+    "WhatsApp integration for direct contact",
+    "Social media integration"
+  ],
+  "publicApiSurface": [
+    "galeriaData - Gallery image data array",
+    "disponibilidadData - Booking availability data object",
+    "cargarGaleria(categoria) - Load gallery with optional category filter",
+    "generarCalendario() - Generate booking calendar",
+    "animarAlScroll() - Initialize scroll animations",
+    "actualizarNavActivo() - Update active navigation based on scroll position"
+  ]
+}
