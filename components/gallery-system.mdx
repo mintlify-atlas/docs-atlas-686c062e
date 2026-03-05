@@ -1,0 +1,418 @@
+---
+title: 'Gallery System'
+description: 'Dynamic image gallery with category filtering and lazy loading'
+icon: 'images'
+---
+
+## Overview
+
+The gallery system dynamically loads and filters images based on categories. It uses a data-driven approach where images are defined in a JavaScript array and rendered to the DOM on demand.
+
+## Gallery Data Structure
+
+Images are stored as objects with metadata:
+
+```javascript main.js:4-17
+const galeriaData = [
+    { id: 1, titulo: "Salón principal", categoria: "interior", url: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800" },
+    { id: 2, titulo: "Dormitorio doble", categoria: "interior", url: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=800" },
+    { id: 3, titulo: "Cocina equipada", categoria: "interior", url: "https://images.unsplash.com/photo-1556912173-46c336c7fd55?w=800" },
+    { id: 4, titulo: "Vista montañas", categoria: "exterior", url: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800" },
+    { id: 5, titulo: "Jardín trasero", categoria: "exterior", url: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800" },
+    { id: 6, titulo: "Piscina", categoria: "exterior", url: "https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?w=800" },
+    { id: 7, titulo: "Barbacoa", categoria: "servicios", url: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800" },
+    { id: 8, titulo: "Zona relax", categoria: "servicios", url: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800" },
+    { id: 9, titulo: "Baño completo", categoria: "interior", url: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800" },
+    { id: 10, titulo: "Terraza", categoria: "exterior", url: "https://images.unsplash.com/photo-1600047509358-9dc75507daeb?w=800" },
+    { id: 11, titulo: "Zona de juegos", categoria: "servicios", url: "https://images.unsplash.com/photo-1600585152915-d208bec867a1?w=800" },
+    { id: 12, titulo: "Chimenea", categoria: "interior", url: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800" }
+];
+```
+
+### Image Object Properties
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `id` | Number | Unique identifier for the image |
+| `titulo` | String | Display title shown in overlay |
+| `categoria` | String | Filter category (interior/exterior/servicios) |
+| `url` | String | Unsplash image URL (800px width) |
+
+<Info>
+In production, this data would typically be loaded from `galeria.json` via `fetch()` API for easier content management without code changes.
+</Info>
+
+## HTML Structure
+
+The gallery section includes filter buttons and a container for images:
+
+```html index.html:79-97
+<section id="galeria" class="galeria">
+    <div class="container">
+        <h2 class="section-title">Nuestra Galería</h2>
+        
+        <!-- Filtros -->
+        <div class="filtros">
+            <button class="filtro-btn active" data-filter="todos">Todos</button>
+            <button class="filtro-btn" data-filter="interior">Interior</button>
+            <button class="filtro-btn" data-filter="exterior">Exterior</button>
+            <button class="filtro-btn" data-filter="servicios">Servicios</button>
+        </div>
+
+        <!-- Grid de imágenes -->
+        <div class="galeria-grid" id="galeriaGrid">
+            <!-- Las imágenes se cargan dinámicamente desde galeria.json -->
+        </div>
+    </div>
+</section>
+```
+
+<Note>
+The `data-filter` attribute on buttons stores the category value used by JavaScript for filtering.
+</Note>
+
+## Gallery Loading Function
+
+The `cargarGaleria()` function renders filtered images to the DOM:
+
+```javascript main.js:105-124
+function cargarGaleria(categoria = 'todos') {
+    const galeriaGrid = document.getElementById('galeriaGrid');
+    galeriaGrid.innerHTML = '';
+    
+    const imagenesFiltradas = categoria === 'todos' 
+        ? galeriaData 
+        : galeriaData.filter(img => img.categoria === categoria);
+    
+    imagenesFiltradas.forEach(imagen => {
+        const item = document.createElement('div');
+        item.className = 'galeria-item';
+        item.innerHTML = `
+            <img src="${imagen.url}" alt="${imagen.titulo}" loading="lazy">
+            <div class="galeria-overlay">
+                <h3>${imagen.titulo}</h3>
+            </div>
+        `;
+        galeriaGrid.appendChild(item);
+    });
+}
+```
+
+### Function Breakdown
+
+<Steps>
+  <Step title="Get Container">
+    Selects the gallery grid container by ID
+  </Step>
+  <Step title="Clear Previous">
+    Empties existing content with `innerHTML = ''`
+  </Step>
+  <Step title="Filter Data">
+    Uses ternary operator to show all or filtered images
+  </Step>
+  <Step title="Create Elements">
+    Loops through filtered array creating DOM elements
+  </Step>
+  <Step title="Append to DOM">
+    Adds each gallery item to the grid container
+  </Step>
+</Steps>
+
+<Tip>
+The `loading="lazy"` attribute defers image loading until they're near the viewport, significantly improving initial page load performance.
+</Tip>
+
+## Filter Button Handlers
+
+Click handlers manage active states and trigger re-rendering:
+
+```javascript main.js:126-141
+// Filtros de galería
+const filtrosBtns = document.querySelectorAll('.filtro-btn');
+
+filtrosBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        // Quitar active de todos
+        filtrosBtns.forEach(b => b.classList.remove('active'));
+        
+        // Añadir active al clickeado
+        btn.classList.add('active');
+        
+        // Filtrar galería
+        const categoria = btn.getAttribute('data-filter');
+        cargarGaleria(categoria);
+    });
+});
+```
+
+### Event Flow
+
+<CardGroup cols={2}>
+  <Card title="1. Remove Active" icon="circle-xmark">
+    All buttons lose active styling
+  </Card>
+  <Card title="2. Add Active" icon="circle-check">
+    Clicked button gets active class
+  </Card>
+  <Card title="3. Get Category" icon="tag">
+    Read data-filter attribute value
+  </Card>
+  <Card title="4. Re-render" icon="rotate">
+    Call cargarGaleria with new category
+  </Card>
+</CardGroup>
+
+## Gallery Initialization
+
+The gallery loads immediately when the script runs:
+
+```javascript main.js:143-144
+// Cargar galería al inicio
+cargarGaleria();
+```
+
+<Info>
+Calling `cargarGaleria()` without arguments defaults to `'todos'`, displaying all images on page load.
+</Info>
+
+## CSS Grid Layout
+
+The gallery uses CSS Grid for responsive image arrangement:
+
+```css styles.css:341-345
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+}
+```
+
+**How it works:**
+- `auto-fill`: Creates as many columns as fit the container
+- `minmax(300px, 1fr)`: Each column minimum 300px, maximum equal fraction
+- `gap: 2rem`: 32px spacing between grid items
+
+<Accordion title="Why auto-fill over auto-fit?">
+  `auto-fill` creates empty tracks if items don't fill the row, maintaining consistent column widths. `auto-fit` would collapse empty tracks, potentially making the last row items stretch wider.
+</Accordion>
+
+## Gallery Item Styling
+
+Each gallery item has hover effects and an overlay:
+
+```css styles.css:347-389
+.galeria-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.galeria-item:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-lg);
+}
+
+.galeria-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.galeria-item:hover img {
+    transform: scale(1.1);
+}
+
+.galeria-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    padding: 1.5rem;
+    transform: translateY(100%);
+    transition: var(--transition);
+}
+
+.galeria-item:hover .galeria-overlay {
+    transform: translateY(0);
+}
+
+.galeria-overlay h3 {
+    color: var(--color-white);
+    font-size: 1.2rem;
+}
+```
+
+### Hover Animation Sequence
+
+<Steps>
+  <Step title="Card Scales">
+    Outer container zooms to 105% size
+  </Step>
+  <Step title="Image Zooms Further">
+    Inner image scales to 110% (creates depth)
+  </Step>
+  <Step title="Overlay Slides Up">
+    Title overlay slides up from bottom
+  </Step>
+  <Step title="Shadow Deepens">
+    Box shadow increases for lift effect
+  </Step>
+</Steps>
+
+## Gallery Categories
+
+The system supports three main categories:
+
+<Tabs>
+  <Tab title="Interior">
+    Spaces inside the rural house:
+    - Salón principal (Living room)
+    - Dormitorio doble (Bedroom)
+    - Cocina equipada (Kitchen)
+    - Baño completo (Bathroom)
+    - Chimenea (Fireplace)
+  </Tab>
+  <Tab title="Exterior">
+    Outdoor areas and views:
+    - Vista montañas (Mountain views)
+    - Jardín trasero (Garden)
+    - Piscina (Pool)
+    - Terraza (Terrace)
+  </Tab>
+  <Tab title="Servicios">
+    Amenities and facilities:
+    - Barbacoa (BBQ area)
+    - Zona relax (Relaxation zone)
+    - Zona de juegos (Play area)
+  </Tab>
+</Tabs>
+
+## Image Distribution
+
+| Category | Count | Percentage |
+|----------|-------|------------|
+| Interior | 5 images | 41.7% |
+| Exterior | 4 images | 33.3% |
+| Servicios | 3 images | 25.0% |
+| **Total** | **12 images** | **100%** |
+
+## External Data Integration
+
+To load from `galeria.json` instead of inline data:
+
+```javascript
+// Replace inline galeriaData with:
+let galeriaData = [];
+
+// Fetch gallery data on load
+fetch('data/galeria.json')
+    .then(response => response.json())
+    .then(data => {
+        galeriaData = data.galeria; // Extract gallery array
+        cargarGaleria(); // Render initial gallery
+    })
+    .catch(error => {
+        console.error('Error loading gallery:', error);
+    });
+```
+
+### JSON Structure
+
+The `galeria.json` file contains structured metadata:
+
+```json galeria.json:2-98
+"galeria": [
+  {
+    "id": 1,
+    "titulo": "Salón principal",
+    "descripcion": "Amplio salón con chimenea y vistas a la montaña",
+    "categoria": "interior",
+    "url": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800",
+    "alt": "Salón principal de la casa rural con chimenea"
+  },
+  ...
+]
+```
+
+<Warning>
+When using external JSON, ensure `fetch()` runs before `cargarGaleria()` to avoid rendering empty galleries.
+</Warning>
+
+## Performance Optimizations
+
+<CardGroup cols={2}>
+  <Card title="Lazy Loading" icon="hourglass">
+    Images load only when near viewport
+  </Card>
+  <Card title="Optimized URLs" icon="image">
+    Unsplash URLs use `?w=800` for 800px width
+  </Card>
+  <Card title="CSS Transforms" icon="wand-magic-sparkles">
+    GPU-accelerated for smooth animations
+  </Card>
+  <Card title="Efficient Re-render" icon="rotate">
+    Only creates DOM elements for filtered images
+  </Card>
+</CardGroup>
+
+## Accessibility Considerations
+
+<Accordion title="Alt Text">
+  Each image includes descriptive `alt` text from the data object's `titulo` property.
+</Accordion>
+
+<Accordion title="Keyboard Navigation">
+  Filter buttons are focusable and keyboard accessible with standard `<button>` elements.
+</Accordion>
+
+<Accordion title="Screen Reader Support">
+  Semantic HTML with proper heading hierarchy (`<h2>` section title, `<h3>` image titles).
+</Accordion>
+
+<Accordion title="Color Independence">
+  Filter active state uses both color and visual button style, not relying solely on color.
+</Accordion>
+
+## Future Enhancements
+
+<Steps>
+  <Step title="Lightbox Modal">
+    Click images to view full-size in overlay
+  </Step>
+  <Step title="Pagination">
+    Show 6-9 images per page with load more button
+  </Step>
+  <Step title="Search Function">
+    Text input to filter by image titles
+  </Step>
+  <Step title="Animation Transitions">
+    Fade/slide animations when switching filters
+  </Step>
+  <Step title="Image Count Badge">
+    Show number of images per category on filter buttons
+  </Step>
+</Steps>
+
+## Common Issues & Solutions
+
+<Warning>
+**Issue**: Gallery doesn't load
+
+**Solution**: Check that `galeriaGrid` ID matches in HTML and JavaScript, and ensure script runs after DOM loads.
+</Warning>
+
+<Warning>
+**Issue**: Filters don't work
+
+**Solution**: Verify `data-filter` attributes match category values exactly (case-sensitive).
+</Warning>
+
+<Warning>
+**Issue**: Images different sizes
+
+**Solution**: CSS uses `height: 250px` and `object-fit: cover` to maintain consistent dimensions.
+</Warning>

@@ -1,0 +1,638 @@
+---
+title: 'CSS Styling'
+description: 'Complete CSS architecture with variables, responsive design, and animations'
+icon: 'paintbrush'
+---
+
+## Overview
+
+The styling system uses CSS custom properties (variables) for consistent theming, with a mobile-first responsive approach and smooth animations throughout.
+
+## CSS Variables
+
+All colors, fonts, and common values are defined as CSS custom properties in the `:root` selector:
+
+```css styles.css:4-22
+:root {
+    --color-primary: #2d7a3e;
+    --color-primary-dark: #1f5a2c;
+    --color-secondary: #f4a261;
+    --color-accent: #e76f51;
+    --color-light: #f8f9fa;
+    --color-dark: #212529;
+    --color-gray: #6c757d;
+    --color-white: #ffffff;
+    --color-success: #28a745;
+    --color-danger: #dc3545;
+    
+    --font-primary: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --font-heading: 'Georgia', serif;
+    
+    --transition: all 0.3s ease;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+```
+
+<Info>
+The primary green color `#2d7a3e` reflects the sustainable, nature-focused brand identity of Casa Rural JORCANVI.
+</Info>
+
+### Color Palette
+
+<CardGroup cols={3}>
+  <Card title="Primary" icon="leaf">
+    `#2d7a3e` - Nature green for main brand color
+  </Card>
+  <Card title="Secondary" icon="sun">
+    `#f4a261` - Warm orange for accents
+  </Card>
+  <Card title="Accent" icon="fire">
+    `#e76f51` - Coral for highlights
+  </Card>
+</CardGroup>
+
+### Status Colors
+
+- **Success**: `#28a745` (green) - Available calendar days
+- **Danger**: `#dc3545` (red) - Occupied calendar days
+
+## Reset & Base Styles
+
+A CSS reset ensures consistent rendering across browsers:
+
+```css styles.css:27-58
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-primary);
+    color: var(--color-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+```
+
+<Tip>
+The `scroll-behavior: smooth` property creates elegant page transitions when navigating between sections.
+</Tip>
+
+## Utility Classes
+
+### Container
+
+```css styles.css:63-67
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+```
+
+### Section Titles
+
+```css styles.css:69-75
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--color-primary-dark);
+}
+```
+
+### Buttons
+
+```css styles.css:77-107
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: var(--transition);
+    cursor: pointer;
+    border: none;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background: var(--color-primary);
+    color: var(--color-white);
+}
+
+.btn-primary:hover {
+    background: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-whatsapp {
+    background: #25D366;
+    color: var(--color-white);
+}
+
+.btn-whatsapp:hover {
+    background: #1da851;
+    transform: translateY(-2px);
+}
+```
+
+<Note>
+Buttons use the `translateY(-2px)` transform on hover to create a subtle "lift" effect, improving perceived interactivity.
+</Note>
+
+## Header Styling
+
+The header transitions from transparent to solid white on scroll:
+
+```css styles.css:112-125
+#header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    transition: var(--transition);
+    padding: 1rem 0;
+}
+
+#header.scrolled {
+    background: var(--color-white);
+    box-shadow: var(--shadow);
+}
+```
+
+### Navigation Links
+
+```css styles.css:156-175
+.nav-link {
+    color: var(--color-white);
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#header.scrolled .nav-link {
+    color: var(--color-dark);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: var(--color-primary);
+    color: var(--color-white);
+}
+```
+
+<Accordion title="Dynamic Color Switching">
+  Navigation links start white (transparent header) and switch to dark when the header becomes solid. Active and hover states always use the primary green background.
+</Accordion>
+
+## Hero Section Animations
+
+The hero section features multiple animation layers:
+
+```css styles.css:200-227
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1600');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.3;
+    animation: zoomIn 20s ease-in-out infinite alternate;
+}
+
+@keyframes zoomIn {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1); }
+}
+```
+
+### Hero Content Animation
+
+```css styles.css:246-268
+.hero-title {
+    font-family: var(--font-heading);
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: fadeInUp 1s ease;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    animation: fadeInUp 1s ease 0.3s both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+```
+
+<Steps>
+  <Step title="Background Gradient">
+    Green gradient creates brand-consistent backdrop
+  </Step>
+  <Step title="Background Image">
+    Unsplash image with 30% opacity overlays the gradient
+  </Step>
+  <Step title="Zoom Animation">
+    Subtle 20-second infinite zoom creates dynamism
+  </Step>
+  <Step title="Content Fade-in">
+    Title and subtitle fade up sequentially on load
+  </Step>
+</Steps>
+
+## Features Section
+
+The characteristics cards use hover transformations:
+
+```css styles.css:273-306
+.caracteristicas {
+    padding: 5rem 0;
+    background: var(--color-white);
+}
+
+.caracteristicas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.caracteristica-card {
+    text-align: center;
+    padding: 2rem;
+    border-radius: 10px;
+    transition: var(--transition);
+}
+
+.caracteristica-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+}
+
+.caracteristica-card i {
+    font-size: 3rem;
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+}
+
+.caracteristica-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-primary-dark);
+}
+```
+
+<Warning>
+The `auto-fit` grid value ensures cards automatically adjust to screen width while maintaining minimum size of 250px.
+</Warning>
+
+## Gallery Styling
+
+### Filter Buttons
+
+```css styles.css:316-339
+.filtros {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.filtro-btn {
+    padding: 10px 25px;
+    border-radius: 50px;
+    border: none;
+    background: var(--color-white);
+    color: var(--color-dark);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.filtro-btn:hover,
+.filtro-btn.active {
+    background: var(--color-primary);
+    color: var(--color-white);
+}
+```
+
+### Gallery Grid & Items
+
+```css styles.css:341-389
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.galeria-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.galeria-item:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-lg);
+}
+
+.galeria-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.galeria-item:hover img {
+    transform: scale(1.1);
+}
+
+.galeria-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    padding: 1.5rem;
+    transform: translateY(100%);
+    transition: var(--transition);
+}
+
+.galeria-item:hover .galeria-overlay {
+    transform: translateY(0);
+}
+
+.galeria-overlay h3 {
+    color: var(--color-white);
+    font-size: 1.2rem;
+}
+```
+
+<CardGroup cols={2}>
+  <Card title="Double Zoom Effect" icon="magnifying-glass-plus">
+    Card scales to 105%, image zooms to 110%
+  </Card>
+  <Card title="Sliding Overlay" icon="up-down">
+    Title slides up from bottom on hover
+  </Card>
+</CardGroup>
+
+## Calendar Styling
+
+The reservation calendar uses a 7-column grid to represent weeks:
+
+```css styles.css:452-488
+.calendario {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+
+.dia-semana {
+    text-align: center;
+    font-weight: bold;
+    color: var(--color-gray);
+    padding: 10px 0;
+}
+
+.dia {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.dia.libre {
+    background: rgba(40, 167, 69, 0.2);
+    color: var(--color-success);
+}
+
+.dia.ocupado {
+    background: rgba(220, 53, 69, 0.2);
+    color: var(--color-danger);
+}
+
+.dia:hover {
+    transform: scale(1.1);
+}
+```
+
+<Info>
+The `aspect-ratio: 1` property ensures calendar days remain perfect squares regardless of screen size.
+</Info>
+
+## Floating WhatsApp Button
+
+The WhatsApp button uses a pulsing animation to draw attention:
+
+```css styles.css:686-716
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background: #25D366;
+    color: var(--color-white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    box-shadow: var(--shadow-lg);
+    z-index: 999;
+    transition: var(--transition);
+    animation: pulse 2s infinite;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+    }
+}
+```
+
+<Tip>
+The pulse animation creates an expanding shadow ring that fades out, simulating a "notification" effect every 2 seconds.
+</Tip>
+
+## Responsive Design
+
+The site uses a mobile-first approach with breakpoint at 768px:
+
+```css styles.css:721-776
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        flex-direction: column;
+        background: var(--color-white);
+        width: 100%;
+        padding: 2rem;
+        box-shadow: var(--shadow-lg);
+        transition: var(--transition);
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .nav-link {
+        color: var(--color-dark);
+        width: 100%;
+        padding: 1rem;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .caracteristicas-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reservas-contenido {
+        grid-template-columns: 1fr;
+    }
+
+    .contacto-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .botones-contacto a {
+        font-size: 0.9rem;
+        padding: 10px 20px;
+    }
+}
+```
+
+### Mobile Optimizations
+
+<Steps>
+  <Step title="Slide-in Navigation">
+    Mobile menu slides in from left when hamburger clicked
+  </Step>
+  <Step title="Reduced Font Sizes">
+    Hero title drops from 4rem to 2.5rem
+  </Step>
+  <Step title="Single Column Grids">
+    All multi-column grids become single column
+  </Step>
+  <Step title="Smaller Buttons">
+    Contact buttons reduce padding and font size
+  </Step>
+</Steps>
+
+## Animation Summary
+
+<Accordion title="Keyframe Animations">
+  - **fadeInUp**: Hero content entrance (1s duration)
+  - **zoomIn**: Background image subtle zoom (20s infinite)
+  - **pulse**: WhatsApp button attention grabber (2s infinite)
+</Accordion>
+
+<Accordion title="Transform Animations">
+  - **translateY(-10px)**: Card hover lift effect
+  - **scale(1.05)**: Gallery item zoom on hover
+  - **scale(1.1)**: Enhanced zoom for gallery images
+  - **translateY(100%)**: Hidden overlay slides up
+</Accordion>
+
+<Accordion title="Transition Properties">
+  All transitions use `all 0.3s ease` via the CSS variable `--transition` for consistent timing across the site.
+</Accordion>
+
+## Performance Considerations
+
+<CardGroup cols={2}>
+  <Card title="CSS Variables" icon="bolt">
+    Enable instant theme changes without recalculation
+  </Card>
+  <Card title="Transform Animations" icon="wand-magic-sparkles">
+    GPU-accelerated for smooth 60fps performance
+  </Card>
+  <Card title="Minimal Repaints" icon="paintbrush">
+    Transform and opacity changes don't trigger layout
+  </Card>
+  <Card title="Efficient Selectors" icon="bullseye">
+    Class-based selectors for fast CSS parsing
+  </Card>
+</CardGroup>

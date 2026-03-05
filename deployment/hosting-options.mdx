@@ -1,0 +1,332 @@
+---
+title: 'Hosting Options'
+description: 'Compare different static hosting services for your Casa Rural JORCANVI website'
+icon: 'server'
+---
+
+## Overview
+
+Since Casa Rural JORCANVI is a static website built with HTML, CSS, and JavaScript, you have many excellent hosting options available. This guide compares the most popular platforms to help you choose the right one for your needs.
+
+<Note>
+  All hosting options mentioned below offer free tiers perfect for student projects and small websites.
+</Note>
+
+## Hosting Platform Comparison
+
+<CardGroup cols={2}>
+  <Card title="GitHub Pages" icon="github" href="/deployment/github-pages">
+    Free hosting directly from your GitHub repository. Perfect for open-source projects.
+    
+    **Best for:** Students, open-source projects
+  </Card>
+  
+  <Card title="Netlify" icon="globe">
+    Automatic deployments with continuous integration and excellent performance.
+    
+    **Best for:** Fast iterations, modern workflows
+  </Card>
+  
+  <Card title="Vercel" icon="triangle">
+    Lightning-fast edge network with seamless Git integration.
+    
+    **Best for:** Performance-critical sites
+  </Card>
+  
+  <Card title="Cloudflare Pages" icon="cloud">
+    Global CDN with unlimited bandwidth on the free tier.
+    
+    **Best for:** High-traffic sites
+  </Card>
+</CardGroup>
+
+## Detailed Platform Analysis
+
+### GitHub Pages
+
+<Info>
+  **Recommended for this project** - Perfect balance of simplicity and features for student projects.
+</Info>
+
+**Pros:**
+- Completely free for public repositories
+- Integrated with your existing GitHub workflow
+- Automatic SSL certificates
+- Custom domain support
+- Simple setup and deployment
+- No build step configuration needed for static sites
+
+**Cons:**
+- Limited to static content only
+- 100GB bandwidth soft limit per month
+- 1GB repository size limit
+- Public repository required for free tier
+
+**Deployment Time:** 1-2 minutes after push
+
+**Best Use Case:** Student projects, portfolios, documentation sites
+
+<Steps>
+  <Step title="Enable GitHub Pages">
+    Go to repository Settings → Pages
+  </Step>
+  
+  <Step title="Select Source">
+    Choose your branch and folder
+  </Step>
+  
+  <Step title="Access Your Site">
+    Visit `https://username.github.io/repository-name`
+  </Step>
+</Steps>
+
+[See detailed GitHub Pages setup guide →](/deployment/github-pages)
+
+---
+
+### Netlify
+
+**Pros:**
+- Automatic deployments from Git
+- Instant rollback to previous versions
+- Form handling built-in
+- Serverless functions support
+- Branch previews for testing
+- Excellent documentation
+- Drag-and-drop deployment option
+
+**Cons:**
+- 100GB bandwidth limit on free tier
+- 300 build minutes per month (free tier)
+- Slightly more complex initial setup
+
+**Deployment Time:** 30 seconds - 2 minutes
+
+**Best Use Case:** Projects requiring continuous deployment and preview environments
+
+#### Quick Setup
+
+<Steps>
+  <Step title="Create Netlify Account">
+    Sign up at [netlify.com](https://netlify.com) with GitHub
+  </Step>
+  
+  <Step title="Connect Repository">
+    Click "New site from Git" and select your repository
+  </Step>
+  
+  <Step title="Configure Build Settings">
+    For a static site, leave build command empty and set publish directory to your root folder or `dist`
+  </Step>
+  
+  <Step title="Deploy">
+    Click deploy - your site will be live in seconds
+  </Step>
+</Steps>
+
+<CodeGroup>
+```toml netlify.toml
+[build]
+  publish = "."
+  
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+```
+
+```bash Manual Deploy
+# Install Netlify CLI
+npm install -g netlify-cli
+
+# Login to Netlify
+netlify login
+
+# Deploy your site
+netlify deploy --prod
+```
+</CodeGroup>
+
+---
+
+### Vercel
+
+**Pros:**
+- Extremely fast global CDN
+- Automatic HTTPS and custom domains
+- Preview deployments for every commit
+- Zero-configuration deployments
+- Excellent performance analytics
+- Serverless functions support
+
+**Cons:**
+- 100GB bandwidth on free tier
+- 100 deployments per day limit
+- Focused more on framework sites (but works great for static)
+
+**Deployment Time:** 20-40 seconds
+
+**Best Use Case:** Performance-critical sites, projects that may scale to frameworks later
+
+#### Quick Setup
+
+<Steps>
+  <Step title="Install Vercel CLI">
+    ```bash
+    npm install -g vercel
+    ```
+  </Step>
+  
+  <Step title="Login">
+    ```bash
+    vercel login
+    ```
+  </Step>
+  
+  <Step title="Deploy">
+    ```bash
+    cd your-project
+    vercel
+    ```
+  </Step>
+  
+  <Step title="Production Deploy">
+    ```bash
+    vercel --prod
+    ```
+  </Step>
+</Steps>
+
+<Tip>
+  Vercel automatically detects your project type and configures optimal settings.
+</Tip>
+
+---
+
+### Cloudflare Pages
+
+**Pros:**
+- Unlimited bandwidth (no limits on free tier)
+- Global CDN with 200+ data centers
+- Automatic previews for pull requests
+- Built-in analytics
+- Integrated with Cloudflare's security features
+- Fast build times
+
+**Cons:**
+- 500 builds per month limit
+- Newer platform (less community content)
+- Interface can be overwhelming with all Cloudflare features
+
+**Deployment Time:** 30 seconds - 1 minute
+
+**Best Use Case:** High-traffic sites, projects needing unlimited bandwidth
+
+#### Quick Setup
+
+<Steps>
+  <Step title="Access Cloudflare Pages">
+    Go to [Cloudflare Dashboard](https://dash.cloudflare.com) → Pages
+  </Step>
+  
+  <Step title="Create Project">
+    Click "Create a project" and connect your Git repository
+  </Step>
+  
+  <Step title="Configure Build">
+    Set framework preset to "None" and publish directory to your root or build folder
+  </Step>
+  
+  <Step title="Deploy">
+    Click "Save and Deploy"
+  </Step>
+</Steps>
+
+---
+
+## Feature Comparison Table
+
+| Feature | GitHub Pages | Netlify | Vercel | Cloudflare Pages |
+|---------|--------------|---------|--------|------------------|
+| **Free Bandwidth** | 100GB/month | 100GB/month | 100GB/month | Unlimited |
+| **Custom Domain** | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes |
+| **SSL Certificate** | ✅ Auto | ✅ Auto | ✅ Auto | ✅ Auto |
+| **Build Minutes** | N/A | 300/month | Unlimited | 500/month |
+| **Deploy Previews** | ❌ No | ✅ Yes | ✅ Yes | ✅ Yes |
+| **Rollback** | Manual | ✅ Instant | ✅ Instant | ✅ Instant |
+| **CDN** | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes |
+| **Serverless Functions** | ❌ No | ✅ Yes | ✅ Yes | ✅ Yes |
+| **Form Handling** | ❌ No | ✅ Yes | ❌ No | ✅ Yes |
+| **Setup Complexity** | Easy | Medium | Easy | Medium |
+
+## Making Your Choice
+
+<CardGroup cols={1}>
+  <Card title="Choose GitHub Pages if:" icon="check">
+    - This is your first deployment
+    - You want the simplest possible setup
+    - Your code is already on GitHub
+    - You don't need preview deployments
+    - You're working on a student project or portfolio
+  </Card>
+  
+  <Card title="Choose Netlify if:" icon="check">
+    - You want preview deployments for testing
+    - You need form handling capabilities
+    - You plan to add serverless functions later
+    - You want instant rollback capability
+    - You value excellent documentation and support
+  </Card>
+  
+  <Card title="Choose Vercel if:" icon="check">
+    - Performance is your top priority
+    - You want the fastest global CDN
+    - You may migrate to Next.js or React later
+    - You need detailed analytics
+    - You want zero-configuration deployment
+  </Card>
+  
+  <Card title="Choose Cloudflare Pages if:" icon="check">
+    - You expect high traffic volumes
+    - Unlimited bandwidth is important
+    - You want maximum global reach
+    - You're already using Cloudflare services
+    - You need enterprise-grade security
+  </Card>
+</CardGroup>
+
+## Recommendation for Casa Rural JORCANVI
+
+For this student project, we recommend **GitHub Pages** as the primary hosting option:
+
+<Steps>
+  <Step title="Start with GitHub Pages">
+    It's free, simple, and your code is already on GitHub. Perfect for learning deployment basics.
+  </Step>
+  
+  <Step title="Add Custom Domain (Optional)">
+    Configure a custom domain to make your site more professional.
+  </Step>
+  
+  <Step title="Explore Other Options Later">
+    Once comfortable, experiment with Netlify or Vercel to learn about preview deployments and advanced features.
+  </Step>
+</Steps>
+
+<Warning>
+  Whichever platform you choose, make sure to test your site thoroughly after deployment. Check all links, images, and functionality.
+</Warning>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Deploy to GitHub Pages" icon="rocket" href="/deployment/github-pages">
+    Follow our complete step-by-step guide
+  </Card>
+  
+  <Card title="Configure Custom Domain" icon="globe" href="/deployment/custom-domain">
+    Set up a professional domain name
+  </Card>
+</CardGroup>

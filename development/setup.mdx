@@ -1,0 +1,603 @@
+---
+title: 'Development Environment Setup'
+description: 'Complete guide to setting up your local development environment for Casa Rural JORCANVI'
+icon: 'laptop-code'
+---
+
+## Overview
+
+Casa Rural JORCANVI is built with vanilla HTML, CSS, and JavaScript, requiring minimal setup. This guide will help you get your development environment ready for working on the project.
+
+<Info>
+No build tools, package managers, or complex configurations required! This is intentionally simple to help students focus on learning core web technologies.
+</Info>
+
+## Prerequisites
+
+### Required Software
+
+<CardGroup cols={2}>
+  <Card title="Web Browser" icon="globe">
+    Chrome, Firefox, Safari, or Edge (latest version)
+  </Card>
+  <Card title="Code Editor" icon="code">
+    VS Code, Sublime Text, or any text editor
+  </Card>
+  <Card title="Git" icon="git-alt">
+    Version control for managing code changes
+  </Card>
+  <Card title="Live Server" icon="server">
+    Local development server for testing
+  </Card>
+</CardGroup>
+
+<Note>
+**Recommended Setup:** Visual Studio Code with Live Server extension provides the best development experience with hot reload.
+</Note>
+
+### System Requirements
+
+- **Operating System:** Windows, macOS, or Linux
+- **RAM:** 2GB minimum (4GB recommended)
+- **Disk Space:** 50MB for project files
+- **Internet Connection:** Required for loading Font Awesome and Unsplash images
+
+## Installation Steps
+
+<Steps>
+  <Step title="Clone or Download the Project">
+    Get the source code from your repository:
+    
+    ```bash
+    # Using Git
+    git clone https://github.com/your-username/casa-rural-jorcanvi.git
+    cd casa-rural-jorcanvi
+    
+    # Or download ZIP from GitHub and extract
+    ```
+    
+    The project structure will look like this:
+    ```
+    casa-rural-jorcanvi/
+    ├── index.html
+    ├── css/
+    │   └── styles.css
+    ├── js/
+    │   └── main.js
+    ├── data/
+    │   └── galeria.json
+    └── README.md
+    ```
+  </Step>
+  
+  <Step title="Install Visual Studio Code (Recommended)">
+    Download and install VS Code from [code.visualstudio.com](https://code.visualstudio.com/)
+    
+    **Why VS Code?**
+    - Free and open source
+    - Excellent HTML/CSS/JS support
+    - Built-in Git integration
+    - Rich extension ecosystem
+    - IntelliSense for code completion
+  </Step>
+  
+  <Step title="Install Live Server Extension">
+    In VS Code, install the Live Server extension:
+    
+    1. Click the Extensions icon (or press `Ctrl+Shift+X`)
+    2. Search for "Live Server" by Ritwick Dey
+    3. Click Install
+    
+    <Tip>
+    Live Server automatically refreshes your browser when you save changes, making development faster and more enjoyable.
+    </Tip>
+  </Step>
+  
+  <Step title="Open the Project">
+    Open the project folder in VS Code:
+    
+    ```bash
+    # From terminal
+    code .
+    
+    # Or use File > Open Folder in VS Code
+    ```
+  </Step>
+  
+  <Step title="Start the Development Server">
+    Right-click on `index.html` and select **"Open with Live Server"**
+    
+    The site will open in your default browser at `http://127.0.0.1:5500`
+    
+    <Info>
+    The page will automatically reload whenever you save changes to HTML, CSS, or JavaScript files.
+    </Info>
+  </Step>
+</Steps>
+
+## Recommended VS Code Extensions
+
+Enhance your development experience with these extensions:
+
+### Essential Extensions
+
+<Accordion title="Live Server">
+**By:** Ritwick Dey  
+**Purpose:** Launch a local development server with live reload
+
+**Features:**
+- Auto-refresh on file save
+- Works with HTML, CSS, and JavaScript
+- Configurable port and host
+- CORS support for testing
+
+**Usage:** Right-click `index.html` → "Open with Live Server"
+</Accordion>
+
+<Accordion title="Prettier - Code Formatter">
+**By:** Prettier  
+**Purpose:** Automatically format your code consistently
+
+**Configuration:** Create `.prettierrc` in project root:
+```json
+{
+  "semi": true,
+  "singleQuote": true,
+  "tabWidth": 4,
+  "useTabs": false,
+  "printWidth": 100
+}
+```
+
+**Usage:** Format on save or press `Shift+Alt+F`
+</Accordion>
+
+<Accordion title="HTML CSS Support">
+**By:** ecmel  
+**Purpose:** Intelligent CSS class and ID completion in HTML
+
+**Features:**
+- Auto-complete CSS classes
+- Go to definition for classes
+- Validation and linting
+- Works with external stylesheets
+</Accordion>
+
+<Accordion title="Path Intellisense">
+**By:** Christian Kohler  
+**Purpose:** Autocomplete file paths in your code
+
+**Useful for:**
+```html
+<!-- Autocomplete suggestions for: -->
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/main.js"></script>
+<img src="images/photo.jpg">
+```
+</Accordion>
+
+### Optional but Useful
+
+<CardGroup cols={2}>
+  <Card title="Auto Rename Tag" icon="tag">
+    Automatically rename paired HTML/XML tags
+  </Card>
+  <Card title="Color Highlight" icon="palette">
+    Highlight CSS colors in your code
+  </Card>
+  <Card title="GitLens" icon="git-alt">
+    Supercharge Git capabilities in VS Code
+  </Card>
+  <Card title="Better Comments" icon="comment">
+    Color-code different types of comments
+  </Card>
+</CardGroup>
+
+## Browser Setup
+
+### Install Developer Tools Extensions
+
+<Accordion title="Chrome DevTools (Built-in)">
+Open with `F12` or `Ctrl+Shift+I`
+
+**Key Features:**
+- **Elements:** Inspect and modify HTML/CSS in real-time
+- **Console:** View JavaScript logs and errors
+- **Network:** Monitor resource loading and performance
+- **Application:** Check localStorage, cookies, and cache
+- **Lighthouse:** Run performance and SEO audits
+</Accordion>
+
+<Accordion title="Firefox Developer Tools (Built-in)">
+Open with `F12` or `Ctrl+Shift+I`
+
+**Notable Features:**
+- Excellent CSS Grid and Flexbox inspector
+- Responsive design mode for testing mobile layouts
+- JavaScript debugger with breakpoints
+- Network monitor with HAR export
+</Accordion>
+
+### Recommended Browser Extensions
+
+<Steps>
+  <Step title="Web Developer Toolbar">
+    Adds a toolbar with various web development utilities
+    - Disable JavaScript/CSS for testing
+    - View responsive layouts
+    - Validate HTML/CSS
+  </Step>
+  <Step title="ColorZilla">
+    Advanced color picker and eyedropper
+    - Pick colors from any webpage
+    - Generate CSS gradients
+    - Get color palette from images
+  </Step>
+  <Step title="Wappalyzer">
+    Identify technologies used on websites
+    - See what libraries others use
+    - Learn from production sites
+    - Competitive analysis
+  </Step>
+</Steps>
+
+## Development Workflow
+
+### Daily Development Routine
+
+```mermaid
+graph LR
+    A[Open VS Code] --> B[Start Live Server]
+    B --> C[Edit Code]
+    C --> D[Auto-Reload Browser]
+    D --> E{Looks Good?}
+    E -->|No| C
+    E -->|Yes| F[Git Commit]
+    F --> G[Git Push]
+```
+
+<Steps>
+  <Step title="Start Your Day">
+    1. Open VS Code
+    2. Pull latest changes: `git pull origin master`
+    3. Start Live Server
+    4. Open browser DevTools (`F12`)
+  </Step>
+  
+  <Step title="Make Changes">
+    1. Edit HTML, CSS, or JavaScript files
+    2. Save changes (`Ctrl+S`)
+    3. Browser auto-reloads
+    4. Check console for errors
+    5. Test in mobile view (DevTools responsive mode)
+  </Step>
+  
+  <Step title="Test Your Changes">
+    - Check all navigation links work
+    - Test gallery filters
+    - Verify calendar displays correctly
+    - Test contact links (phone, email, WhatsApp)
+    - Validate responsive design on different screen sizes
+  </Step>
+  
+  <Step title="Commit Your Work">
+    ```bash
+    # Stage changes
+    git add .
+    
+    # Commit with descriptive message
+    git commit -m "Add: New image to gallery section"
+    
+    # Push to repository
+    git push origin master
+    ```
+  </Step>
+</Steps>
+
+## Testing Your Changes
+
+### Manual Testing Checklist
+
+<CardGroup cols={2}>
+  <Card title="Desktop Testing" icon="desktop">
+    - Navigation menu works
+    - All sections scroll smoothly
+    - Gallery filters work
+    - Calendar displays correctly
+    - Contact links functional
+    - WhatsApp float button appears
+  </Card>
+  
+  <Card title="Mobile Testing" icon="mobile">
+    - Hamburger menu opens/closes
+    - Content is readable
+    - Images load properly
+    - Buttons are tap-friendly
+    - Calendar is usable
+    - Forms work correctly
+  </Card>
+</CardGroup>
+
+### Using Browser DevTools
+
+<Accordion title="Responsive Design Mode">
+**Chrome:** `Ctrl+Shift+M`  
+**Firefox:** `Ctrl+Shift+M`
+
+Test common device sizes:
+```
+Mobile:
+- iPhone SE: 375 x 667
+- iPhone 12 Pro: 390 x 844
+- Samsung Galaxy S20: 360 x 800
+
+Tablet:
+- iPad: 768 x 1024
+- iPad Pro: 1024 x 1366
+
+Desktop:
+- Laptop: 1366 x 768
+- Desktop: 1920 x 1080
+```
+</Accordion>
+
+<Accordion title="Console Debugging">
+Open Console tab (`F12` → Console)
+
+You should see these startup messages:
+```javascript
+🏡 Casa Rural JORCANVI
+Proyecto Intermodular 1º DAW
+IES Monte Naranco - 2026
+
+✅ Web cargada correctamente
+📸 12 imágenes en galería
+📅 28 días de disponibilidad
+
+🚀 Sistema iniciado correctamente
+Todos los módulos cargados:
+  ✓ Navegación responsive
+  ✓ Galería dinámica con filtros
+  ✓ Calendario de reservas
+  ✓ Animaciones al scroll
+  ✓ WhatsApp flotante
+```
+
+<Tip>
+If you don't see these messages, check for JavaScript errors in the console.
+</Tip>
+</Accordion>
+
+<Accordion title="Network Performance">
+Open Network tab (`F12` → Network)
+
+**Optimize loading:**
+- Total page size should be under 2MB
+- Images should load in under 3 seconds
+- No 404 errors for resources
+- Font Awesome should load from CDN
+- Unsplash images should use `?w=800` parameter
+
+**Performance tips:**
+```html
+<!-- Lazy load images -->
+<img src="..." loading="lazy" alt="...">
+
+<!-- Preconnect to external domains -->
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="preconnect" href="https://images.unsplash.com">
+```
+</Accordion>
+
+## Git Workflow
+
+### Basic Git Commands
+
+<Steps>
+  <Step title="Check Status">
+    ```bash
+    # See what files have changed
+    git status
+    
+    # See detailed changes
+    git diff
+    ```
+  </Step>
+  
+  <Step title="Stage Changes">
+    ```bash
+    # Stage specific file
+    git add index.html
+    
+    # Stage all changes
+    git add .
+    
+    # Stage only CSS files
+    git add css/
+    ```
+  </Step>
+  
+  <Step title="Commit Changes">
+    ```bash
+    # Commit with message
+    git commit -m "Update: Gallery section with new images"
+    
+    # Common commit prefixes:
+    # Add: New feature
+    # Update: Modify existing feature
+    # Fix: Bug fix
+    # Refactor: Code improvements
+    # Style: Formatting changes
+    # Docs: Documentation updates
+    ```
+  </Step>
+  
+  <Step title="Push to Remote">
+    ```bash
+    # Push to main branch
+    git push origin master
+    
+    # Push to feature branch
+    git push origin feature/new-gallery
+    ```
+  </Step>
+</Steps>
+
+### Branch Strategy
+
+<Warning>
+Always work on feature branches, not directly on master!
+</Warning>
+
+```bash
+# Create and switch to new branch
+git checkout -b feature/improve-calendar
+
+# Make your changes...
+# Commit changes...
+
+# Switch back to master
+git checkout master
+
+# Merge your feature
+git merge feature/improve-calendar
+
+# Delete feature branch
+git branch -d feature/improve-calendar
+```
+
+## Troubleshooting
+
+<Accordion title="Live Server not working">
+**Symptoms:** Page doesn't open or doesn't auto-reload
+
+**Solutions:**
+1. Restart VS Code
+2. Check if port 5500 is already in use
+3. Try changing port in Live Server settings
+4. Reinstall Live Server extension
+5. Use alternative: `python -m http.server 8000`
+</Accordion>
+
+<Accordion title="JavaScript not loading">
+**Symptoms:** Gallery doesn't appear, calendar is empty
+
+**Solutions:**
+1. Open browser console (`F12`) and check for errors
+2. Verify script tag in HTML: `<script src="js/main.js"></script>`
+3. Check file path is correct
+4. Ensure JavaScript file has no syntax errors
+5. Clear browser cache (`Ctrl+Shift+Delete`)
+
+**Debug code:**
+```javascript
+// Add at top of main.js to verify it loads
+console.log('JavaScript file loaded successfully!');
+```
+</Accordion>
+
+<Accordion title="CSS not applying">
+**Symptoms:** Page looks unstyled or different
+
+**Solutions:**
+1. Check stylesheet link: `<link rel="stylesheet" href="css/styles.css">`
+2. Clear browser cache
+3. Check for CSS syntax errors
+4. Verify file path is correct
+5. Check browser DevTools → Elements → Computed styles
+
+**Debug:**
+```css
+/* Add test style at top of styles.css */
+body {
+    background: red !important;
+}
+/* If background turns red, CSS is loading */
+```
+</Accordion>
+
+<Accordion title="Images not loading">
+**Symptoms:** Broken image icons, gallery is empty
+
+**Solutions:**
+1. Check internet connection (images are from Unsplash CDN)
+2. Open Network tab in DevTools to see failed requests
+3. Verify image URLs are correct
+4. Check if ad blocker is blocking images
+5. Try different image URLs
+
+**Test:**
+```javascript
+// Check if images load in console
+console.log(galeriaData);
+```
+</Accordion>
+
+<Accordion title="Git conflicts">
+**Symptoms:** Merge conflicts when pulling/pushing
+
+**Solutions:**
+1. Pull latest changes: `git pull origin master`
+2. Open conflicted files (marked with `<<<<<<<`)
+3. Manually resolve conflicts
+4. Remove conflict markers
+5. Stage resolved files: `git add .`
+6. Commit: `git commit -m "Resolve merge conflict"`
+7. Push: `git push origin master`
+</Accordion>
+
+## Performance Optimization
+
+### Loading Speed Tips
+
+<CardGroup cols={2}>
+  <Card title="Optimize Images" icon="image">
+    - Use WebP format when possible
+    - Compress images to 80-90% quality
+    - Add `loading="lazy"` attribute
+    - Use correct image dimensions
+  </Card>
+  
+  <Card title="Minify Resources" icon="compress">
+    - Minify CSS for production
+    - Minify JavaScript for production
+    - Remove unused CSS rules
+    - Combine multiple CSS files
+  </Card>
+  
+  <Card title="Enable Caching" icon="clock">
+    - Set proper cache headers
+    - Use CDN for libraries
+    - Version static assets
+    - Implement service workers
+  </Card>
+  
+  <Card title="Reduce Requests" icon="download">
+    - Inline critical CSS
+    - Combine JavaScript files
+    - Use CSS sprites for icons
+    - Defer non-critical scripts
+  </Card>
+</CardGroup>
+
+### Code Organization
+
+<Tip>
+**Keep your code clean and maintainable:**
+- Use meaningful variable names
+- Add comments for complex logic
+- Group related functions together
+- Follow consistent indentation (4 spaces)
+- Remove unused code regularly
+</Tip>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Project Structure" icon="folder-tree" href="/development/project-structure">
+    Understand the complete file organization
+  </Card>
+  <Card title="Customization Guide" icon="palette" href="/development/customization">
+    Learn how to customize colors and content
+  </Card>
+</CardGroup>

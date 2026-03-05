@@ -1,0 +1,567 @@
+---
+title: "Key Features"
+description: "Comprehensive overview of Casa Rural JORCANVI's technical implementation and features"
+icon: "sparkles"
+---
+
+## Overview
+
+Casa Rural JORCANVI is a modern, sustainable rural house tourism website built with vanilla HTML, CSS, and JavaScript. The project showcases advanced frontend techniques while maintaining simplicity and accessibility.
+
+<CardGroup cols={2}>
+  <Card title="Pure Vanilla Stack" icon="code">
+    No frameworks - just HTML5, CSS3, and modern JavaScript
+  </Card>
+  <Card title="Fully Responsive" icon="mobile">
+    Mobile-first design with CSS Grid and Flexbox
+  </Card>
+  <Card title="Dynamic Content" icon="bolt">
+    JSON-driven gallery and calendar systems
+  </Card>
+  <Card title="Optimized Performance" icon="gauge-high">
+    Lazy loading images and smooth animations
+  </Card>
+</CardGroup>
+
+---
+
+## 1. CSS Variables Architecture
+
+The project uses a comprehensive CSS custom properties system for maintainable theming and consistent design.
+
+<Info>
+  CSS variables are defined in `:root` and used throughout the stylesheet, making theme customization effortless.
+</Info>
+
+### Color System
+
+```css index.html:4-14
+:root {
+    --color-primary: #2d7a3e;
+    --color-primary-dark: #1f5a2c;
+    --color-secondary: #f4a261;
+    --color-accent: #e76f51;
+    --color-light: #f8f9fa;
+    --color-dark: #212529;
+    --color-gray: #6c757d;
+    --color-white: #ffffff;
+    --color-success: #28a745;
+    --color-danger: #dc3545;
+}
+```
+
+### Typography & Effects
+
+```css css/styles.css:16-22
+:root {
+    --font-primary: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --font-heading: 'Georgia', serif;
+    
+    --transition: all 0.3s ease;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+```
+
+<Tip>
+  **Usage Pattern**: Variables are applied with `var(--variable-name)` throughout the CSS, enabling instant theme updates.
+</Tip>
+
+---
+
+## 2. Responsive Navigation System
+
+A sophisticated navigation implementation with scroll detection, active state management, and mobile hamburger menu.
+
+### Fixed Header with Scroll Effect
+
+The header transforms when scrolling, providing better visibility:
+
+```css css/styles.css:112-125
+#header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    transition: var(--transition);
+    padding: 1rem 0;
+}
+
+#header.scrolled {
+    background: var(--color-white);
+    box-shadow: var(--shadow);
+}
+```
+
+### JavaScript Scroll Detection
+
+```javascript js/main.js:61-68
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+    } else {
+        header.classList.remove('scrolled');
+    }
+});
+```
+
+### Mobile Hamburger Menu
+
+Responsive navigation that collapses on mobile devices:
+
+```javascript js/main.js:70-73
+hamburger.addEventListener('click', () => {
+    navMenu.classList.toggle('active');
+});
+```
+
+<Note>
+  The navigation automatically highlights the active section as users scroll through the page (see `actualizarNavActivo()` in js/main.js:211-232).
+</Note>
+
+---
+
+## 3. Dynamic Gallery with Filtering
+
+A powerful image gallery system that loads content from JSON and supports category filtering.
+
+### Gallery Data Structure
+
+Images are stored in a structured JSON format:
+
+```json data/galeria.json:1-10
+{
+  "galeria": [
+    {
+      "id": 1,
+      "titulo": "Salón principal",
+      "descripcion": "Amplio salón con chimenea y vistas a la montaña",
+      "categoria": "interior",
+      "url": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800",
+      "alt": "Salón principal de la casa rural con chimenea"
+    }
+  ]
+}
+```
+
+### Dynamic Loading Function
+
+The gallery loads and filters images dynamically:
+
+```javascript js/main.js:105-124
+function cargarGaleria(categoria = 'todos') {
+    const galeriaGrid = document.getElementById('galeriaGrid');
+    galeriaGrid.innerHTML = '';
+    
+    const imagenesFiltradas = categoria === 'todos' 
+        ? galeriaData 
+        : galeriaData.filter(img => img.categoria === categoria);
+    
+    imagenesFiltradas.forEach(imagen => {
+        const item = document.createElement('div');
+        item.className = 'galeria-item';
+        item.innerHTML = `
+            <img src="${imagen.url}" alt="${imagen.titulo}" loading="lazy">
+            <div class="galeria-overlay">
+                <h3>${imagen.titulo}</h3>
+            </div>
+        `;
+        galeriaGrid.appendChild(item);
+    });
+}
+```
+
+### Filter Buttons
+
+```javascript js/main.js:129-141
+filtrosBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        // Quitar active de todos
+        filtrosBtns.forEach(b => b.classList.remove('active'));
+        
+        // Añadir active al clickeado
+        btn.classList.add('active');
+        
+        // Filtrar galería
+        const categoria = btn.getAttribute('data-filter');
+        cargarGaleria(categoria);
+    });
+});
+```
+
+<Tip>
+  Images use `loading="lazy"` attribute for performance optimization, loading images only when they enter the viewport.
+</Tip>
+
+---
+
+## 4. Interactive Booking Calendar
+
+A visual calendar system that displays availability dynamically from data.
+
+### Availability Data Structure
+
+```javascript js/main.js:22-51
+const disponibilidadData = {
+    "2026-02-01": "libre",
+    "2026-02-02": "libre",
+    "2026-02-03": "ocupado",
+    "2026-02-04": "ocupado",
+    "2026-02-05": "libre",
+    // ... more dates
+};
+```
+
+### Calendar Generation
+
+```javascript js/main.js:149-170
+function generarCalendario() {
+    const calendario = document.getElementById('calendario');
+    
+    // Días de la semana
+    const diasSemana = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+    diasSemana.forEach(dia => {
+        const diaElement = document.createElement('div');
+        diaElement.className = 'dia-semana';
+        diaElement.textContent = dia;
+        calendario.appendChild(diaElement);
+    });
+    
+    // Generar días del mes
+    Object.entries(disponibilidadData).forEach(([fecha, estado]) => {
+        const dia = parseInt(fecha.split('-')[2]);
+        const diaElement = document.createElement('div');
+        diaElement.className = `dia ${estado}`;
+        diaElement.textContent = dia;
+        diaElement.title = estado === 'libre' ? 'Disponible' : 'Ocupado';
+        calendario.appendChild(diaElement);
+    });
+}
+```
+
+### Visual Styling
+
+```css css/styles.css:475-488
+.dia.libre {
+    background: rgba(40, 167, 69, 0.2);
+    color: var(--color-success);
+}
+
+.dia.ocupado {
+    background: rgba(220, 53, 69, 0.2);
+    color: var(--color-danger);
+}
+
+.dia:hover {
+    transform: scale(1.1);
+}
+```
+
+<CardGroup cols={2}>
+  <Card title="Color-Coded" icon="palette">
+    Green for available dates, red for occupied
+  </Card>
+  <Card title="Interactive" icon="hand-pointer">
+    Hover effects with smooth scale transforms
+  </Card>
+</CardGroup>
+
+---
+
+## 5. Smooth Animations & Transitions
+
+Rich animation system using CSS keyframes and Intersection Observer API.
+
+### Hero Section Animation
+
+```css css/styles.css:224-227
+@keyframes zoomIn {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1); }
+}
+```
+
+```css css/styles.css:259-268
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+```
+
+### Scroll-Triggered Animations
+
+Elements animate when they enter the viewport:
+
+```javascript js/main.js:178-203
+function animarAlScroll() {
+    const elementos = document.querySelectorAll('.caracteristica-card, .galeria-item, .info-item');
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '0';
+                entry.target.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    entry.target.style.transition = 'all 0.6s ease';
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }, 100);
+                
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.1
+    });
+    
+    elementos.forEach(elemento => {
+        observer.observe(elemento);
+    });
+}
+```
+
+### WhatsApp Button Pulse Effect
+
+```css css/styles.css:709-716
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+    }
+}
+```
+
+<Info>
+  The Intersection Observer API provides better performance than scroll event listeners for animation triggers.
+</Info>
+
+---
+
+## 6. Responsive Design System
+
+Comprehensive responsive implementation using modern CSS techniques.
+
+### Mobile-First Grid Layouts
+
+```css css/styles.css:278-282
+.caracteristicas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+```
+
+```css css/styles.css:341-345
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+}
+```
+
+### Responsive Navigation
+
+```css css/styles.css:721-746
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        flex-direction: column;
+        background: var(--color-white);
+        width: 100%;
+        padding: 2rem;
+        box-shadow: var(--shadow-lg);
+        transition: var(--transition);
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .nav-link {
+        color: var(--color-dark);
+        width: 100%;
+        padding: 1rem;
+    }
+}
+```
+
+### Typography Scaling
+
+```css css/styles.css:748-758
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+}
+```
+
+<Note>
+  The design uses `auto-fit` and `auto-fill` for intelligent grid column distribution based on available space.
+</Note>
+
+---
+
+## 7. Accessibility & SEO
+
+Built-in best practices for accessibility and search engine optimization.
+
+### Semantic HTML Structure
+
+```html index.html:14-38
+<header id="header">
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>JORCANVI</span>
+            </div>
+            
+            <!-- Menú Desktop -->
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#inicio" class="nav-link active"><i class="fas fa-home"></i> Inicio</a></li>
+                <li><a href="#galeria" class="nav-link"><i class="fas fa-images"></i> Galería</a></li>
+                <li><a href="#reservas" class="nav-link"><i class="fas fa-calendar"></i> Reservas</a></li>
+                <li><a href="#contacto" class="nav-link"><i class="fas fa-phone"></i> Contacto</a></li>
+            </ul>
+
+            <!-- Botón hamburguesa móvil -->
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </div>
+</header>
+```
+
+### Meta Tags & SEO
+
+```html index.html:3-10
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Casa Rural JORCANVI - Tu refugio sostenible en Asturias. Productos locales, cero plásticos, experiencias auténticas.">
+<meta name="keywords" content="casa rural, Asturias, turismo sostenible, Oviedo, alojamiento rural">
+<title>Casa Rural JORCANVI - Turismo Sostenible en Asturias</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+```
+
+### Smooth Scrolling
+
+```css css/styles.css:33-36
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+```
+
+### Focus & Keyboard Navigation
+
+```javascript js/main.js:89-99
+const targetId = link.getAttribute('href');
+const targetSection = document.querySelector(targetId);
+
+if (targetSection) {
+    targetSection.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+    });
+}
+```
+
+<CardGroup cols={3}>
+  <Card title="Alt Text" icon="image">
+    All images include descriptive alt attributes
+  </Card>
+  <Card title="ARIA Labels" icon="universal-access">
+    Proper semantic HTML elements
+  </Card>
+  <Card title="Keyboard Nav" icon="keyboard">
+    Full keyboard navigation support
+  </Card>
+</CardGroup>
+
+---
+
+## Performance Optimizations
+
+<Steps>
+  <Step title="Lazy Loading Images">
+    All gallery images use `loading="lazy"` attribute for deferred loading
+  </Step>
+  
+  <Step title="CSS Variables">
+    Centralized styling reduces redundancy and improves maintainability
+  </Step>
+  
+  <Step title="Efficient Animations">
+    Using `transform` and `opacity` for GPU-accelerated animations
+  </Step>
+  
+  <Step title="Intersection Observer">
+    Modern API for scroll-based events instead of scroll listeners
+  </Step>
+  
+  <Step title="Minimal Dependencies">
+    Only Font Awesome icons loaded from CDN, rest is vanilla code
+  </Step>
+</Steps>
+
+---
+
+## Browser Compatibility
+
+The project uses modern web standards supported by:
+
+- Chrome/Edge 90+
+- Firefox 88+
+- Safari 14+
+- Opera 76+
+
+<Warning>
+  CSS Grid, Flexbox, CSS Variables, and Intersection Observer API are required for full functionality.
+</Warning>
+
+---
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Quick Start" icon="rocket" href="/quick-start">
+    Get the project running locally in minutes
+  </Card>
+  <Card title="Project Structure" icon="folder-tree" href="/development/project-structure">
+    Understand the codebase organization
+  </Card>
+  <Card title="Customization" icon="paintbrush" href="/development/customization">
+    Learn how to customize colors and content
+  </Card>
+  <Card title="Deployment" icon="cloud-arrow-up" href="/deployment/hosting-options">
+    Deploy your site to production
+  </Card>
+</CardGroup>

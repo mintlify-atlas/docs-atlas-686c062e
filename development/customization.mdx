@@ -1,0 +1,862 @@
+---
+title: 'Customization Guide'
+description: 'Learn how to customize colors, content, and images in Casa Rural JORCANVI'
+icon: 'palette'
+---
+
+## Overview
+
+Casa Rural JORCANVI is designed to be easily customizable. This guide shows you how to change colors, update content, add images, and modify the design to match your needs.
+
+<Info>
+All customizations can be made by editing just three files: `styles.css` for styling, `index.html` for content, and `main.js` for functionality.
+</Info>
+
+## Color Customization
+
+The project uses CSS custom properties (variables) for consistent theming. All colors are defined in one place for easy customization.
+
+### CSS Color Variables
+
+All color values are defined at the top of `css/styles.css` (lines 4-14):
+
+```css
+:root {
+    --color-primary: #2d7a3e;        /* Main green color */
+    --color-primary-dark: #1f5a2c;   /* Darker green for hover states */
+    --color-secondary: #f4a261;      /* Orange accent color */
+    --color-accent: #e76f51;         /* Red accent color */
+    --color-light: #f8f9fa;          /* Light gray background */
+    --color-dark: #212529;           /* Dark text color */
+    --color-gray: #6c757d;           /* Medium gray for secondary text */
+    --color-white: #ffffff;          /* Pure white */
+    --color-success: #28a745;        /* Green for available dates */
+    --color-danger: #dc3545;         /* Red for occupied dates */
+}
+```
+
+<Tip>
+Changing these variables will automatically update colors throughout the entire website!
+</Tip>
+
+### Color Theme Examples
+
+<Accordion title="Blue Ocean Theme">
+For a coastal or beach house theme:
+
+```css
+:root {
+    --color-primary: #0077be;        /* Ocean blue */
+    --color-primary-dark: #005a8d;   /* Deep ocean blue */
+    --color-secondary: #ffa500;      /* Sunset orange */
+    --color-accent: #ff6347;         /* Coral red */
+    --color-light: #f0f8ff;          /* Alice blue */
+    --color-dark: #1a1a2e;           /* Navy dark */
+    --color-gray: #708090;           /* Slate gray */
+    --color-white: #ffffff;
+    --color-success: #20b2aa;        /* Light sea green */
+    --color-danger: #dc143c;         /* Crimson */
+}
+```
+</Accordion>
+
+<Accordion title="Autumn Mountain Theme">
+For a mountain or autumn-themed house:
+
+```css
+:root {
+    --color-primary: #8b4513;        /* Saddle brown */
+    --color-primary-dark: #654321;   /* Dark brown */
+    --color-secondary: #d2691e;      /* Chocolate */
+    --color-accent: #cd853f;         /* Peru */
+    --color-light: #faf0e6;          /* Linen */
+    --color-dark: #2f2f2f;           /* Dark charcoal */
+    --color-gray: #808080;           /* Gray */
+    --color-white: #ffffff;
+    --color-success: #9acd32;        /* Yellow green */
+    --color-danger: #b22222;         /* Fire brick */
+}
+```
+</Accordion>
+
+<Accordion title="Lavender Fields Theme">
+For a Provence or floral-themed house:
+
+```css
+:root {
+    --color-primary: #8a4f9e;        /* Lavender purple */
+    --color-primary-dark: #6b3a7d;   /* Dark purple */
+    --color-secondary: #dda0dd;      /* Plum */
+    --color-accent: #ff69b4;         /* Hot pink */
+    --color-light: #f8f4ff;          /* Lavender blush */
+    --color-dark: #3d3d3d;           /* Dark gray */
+    --color-gray: #9370db;           /* Medium purple */
+    --color-white: #ffffff;
+    --color-success: #90ee90;        /* Light green */
+    --color-danger: #dc143c;         /* Crimson */
+}
+```
+</Accordion>
+
+### Where Colors Are Used
+
+<CardGroup cols={2}>
+  <Card title="Primary Color" icon="paintbrush">
+    - Navigation bar background (when scrolled)
+    - Button backgrounds
+    - Section headings
+    - Icon colors
+    - Hero gradient
+  </Card>
+  
+  <Card title="Primary Dark" icon="moon">
+    - Button hover states
+    - Active navigation items
+    - Footer background
+    - Hero gradient end
+  </Card>
+  
+  <Card title="Secondary" icon="palette">
+    - Accent elements
+    - Hover effects
+    - Call-to-action elements
+  </Card>
+  
+  <Card title="Success/Danger" icon="calendar">
+    - Calendar availability indicators
+    - Status messages
+    - Form validation
+  </Card>
+</CardGroup>
+
+## Typography Customization
+
+### Font Variables
+
+Font families are also defined as CSS variables (lines 16-17):
+
+```css
+:root {
+    --font-primary: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --font-heading: 'Georgia', serif;
+}
+```
+
+### Using Google Fonts
+
+To use custom fonts from Google Fonts:
+
+<Steps>
+  <Step title="Choose Fonts">
+    Visit [fonts.google.com](https://fonts.google.com) and select your fonts.
+    
+    **Popular combinations:**
+    - Montserrat + Open Sans (modern)
+    - Playfair Display + Lato (elegant)
+    - Raleway + Roboto (clean)
+    - Merriweather + Open Sans (traditional)
+  </Step>
+  
+  <Step title="Add to HTML">
+    Add the font link in `index.html` head section (after line 10):
+    
+    ```html
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    ```
+  </Step>
+  
+  <Step title="Update CSS Variables">
+    Update the font variables in `styles.css`:
+    
+    ```css
+    :root {
+        --font-primary: 'Open Sans', sans-serif;
+        --font-heading: 'Montserrat', sans-serif;
+    }
+    ```
+  </Step>
+</Steps>
+
+### Font Size Customization
+
+Adjust the base font size in `styles.css` (line 35):
+
+```css
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;  /* Change this value */
+}
+```
+
+<Info>
+**Font size recommendations:**
+- Small screens: 14px
+- Desktop: 16px (default)
+- Large displays: 18px
+- Accessibility: 16px minimum
+</Info>
+
+## Content Customization
+
+### Text Content
+
+All text content is in `index.html`. Here's what to update:
+
+<Accordion title="Hero Section (Lines 41-48)">
+```html
+<section id="inicio" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1 class="hero-title">Casa Rural JORCANVI</h1>
+        <p class="hero-subtitle">Tu refugio sostenible en el corazón de Asturias</p>
+        <a href="#reservas" class="btn btn-primary">Reservar Ahora</a>
+    </div>
+</section>
+```
+
+**Customize:**
+- Change `hero-title` to your house name
+- Update `hero-subtitle` with your tagline
+- Modify button text (e.g., "Book Now", "Ver Disponibilidad")
+</Accordion>
+
+<Accordion title="Features Section (Lines 51-77)">
+```html
+<div class="caracteristica-card">
+    <i class="fas fa-leaf"></i>
+    <h3>100% Sostenible</h3>
+    <p>Productos locales y política de cero plásticos</p>
+</div>
+```
+
+**Customize each card:**
+- Change the Font Awesome icon class (e.g., `fa-wifi`, `fa-swimming-pool`)
+- Update the heading (`<h3>`)
+- Rewrite the description (`<p>`)
+- Add or remove cards by copying/deleting the entire `.caracteristica-card` div
+
+**Icon reference:** [fontawesome.com/icons](https://fontawesome.com/icons)
+</Accordion>
+
+<Accordion title="Contact Information (Lines 140-194)">
+```html
+<div class="info-item">
+    <i class="fas fa-phone"></i>
+    <div>
+        <strong>Teléfono</strong>
+        <a href="tel:+34618312270">+34 618 312 270</a>
+    </div>
+</div>
+```
+
+**Update:**
+- Phone number in both display text and `href="tel:..."`
+- Email address in `href="mailto:..."`
+- Physical address
+- Social media links (lines 176-178)
+- WhatsApp number (lines 130, 220)
+</Accordion>
+
+<Accordion title="Footer (Lines 206-217)">
+```html
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-leaf"></i>
+                <span>JORCANVI</span>
+            </div>
+            <p>Casa Rural Sostenible - Asturias</p>
+            <p class="footer-copy">© 2026 JORCANVI Digital. Proyecto Intermodular 1º DAW - IES Monte Naranco</p>
+        </div>
+    </div>
+</footer>
+```
+
+**Customize:**
+- Logo icon and name
+- Subtitle/tagline
+- Copyright text and year
+- Remove educational project attribution for production
+</Accordion>
+
+### SEO Metadata
+
+Update meta tags in HTML `<head>` section (lines 3-8):
+
+```html
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Casa Rural JORCANVI - Tu refugio sostenible en Asturias. Productos locales, cero plásticos, experiencias auténticas.">
+<meta name="keywords" content="casa rural, Asturias, turismo sostenible, Oviedo, alojamiento rural">
+<title>Casa Rural JORCANVI - Turismo Sostenible en Asturias</title>
+```
+
+<Tip>
+**SEO best practices:**
+- Description: 150-160 characters
+- Keywords: 5-10 relevant terms
+- Title: Include location and unique selling point
+- Keep language consistent throughout
+</Tip>
+
+## Image Customization
+
+### Gallery Images
+
+Gallery images are defined in `js/main.js` (lines 4-17) and `data/galeria.json`:
+
+<Accordion title="Option 1: Edit main.js">
+```javascript
+const galeriaData = [
+    { 
+        id: 1, 
+        titulo: "Salón principal", 
+        categoria: "interior", 
+        url: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800" 
+    },
+    { 
+        id: 2, 
+        titulo: "Dormitorio doble", 
+        categoria: "interior", 
+        url: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=800" 
+    },
+    // Add more images...
+];
+```
+
+**To add a new image:**
+1. Copy an existing object
+2. Increment the `id`
+3. Update `titulo` (title)
+4. Set `categoria` (interior, exterior, or servicios)
+5. Replace `url` with your image URL
+</Accordion>
+
+<Accordion title="Option 2: Use Local Images">
+To use your own images:
+
+1. Create an `images/` folder in your project
+2. Add your images (e.g., `salon.jpg`, `dormitorio.jpg`)
+3. Update the URLs in `main.js`:
+
+```javascript
+const galeriaData = [
+    { 
+        id: 1, 
+        titulo: "Salón principal", 
+        categoria: "interior", 
+        url: "images/salon.jpg"  // Local path
+    },
+    { 
+        id: 2, 
+        titulo: "Dormitorio doble", 
+        categoria: "interior", 
+        url: "images/dormitorio.jpg"  // Local path
+    },
+];
+```
+
+<Warning>
+**Optimize your images before uploading:**
+- Format: JPEG for photos, PNG for graphics
+- Max width: 1200px
+- File size: Under 300KB per image
+- Use tools like TinyPNG or Squoosh
+</Warning>
+</Accordion>
+
+<Accordion title="Option 3: Edit galeria.json">
+For a more structured approach, use the JSON file:
+
+```json
+{
+  "galeria": [
+    {
+      "id": 1,
+      "titulo": "Your Image Title",
+      "descripcion": "Detailed description",
+      "categoria": "interior",
+      "url": "your-image-url.jpg",
+      "alt": "Descriptive alt text for accessibility"
+    }
+  ]
+}
+```
+
+Then update `main.js` to load from JSON:
+
+```javascript
+// Replace galeriaData array with:
+fetch('data/galeria.json')
+    .then(response => response.json())
+    .then(data => {
+        const galeriaData = data.galeria;
+        cargarGaleria();
+    });
+```
+</Accordion>
+
+### Hero Background Image
+
+The hero section uses a background image with overlay. Update in `css/styles.css` (line 217):
+
+```css
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1600');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.3;
+    animation: zoomIn 20s ease-in-out infinite alternate;
+}
+```
+
+**To change:**
+1. Replace the URL with your image
+2. Adjust `opacity` (0.0 to 1.0) for overlay darkness
+3. Modify `background-position` (center, top, bottom)
+4. Remove `animation` if you don't want zoom effect
+
+<Tip>
+**Hero image recommendations:**
+- Resolution: 1920x1080 or higher
+- Orientation: Landscape
+- Subject: Your property's best view
+- File size: Under 500KB (optimized)
+</Tip>
+
+## Calendar Customization
+
+### Availability Data
+
+Calendar availability is defined in `js/main.js` (lines 22-51):
+
+```javascript
+const disponibilidadData = {
+    "2026-02-01": "libre",
+    "2026-02-02": "libre",
+    "2026-02-03": "ocupado",
+    "2026-02-04": "ocupado",
+    // ... more dates
+};
+```
+
+<Steps>
+  <Step title="Update Dates">
+    Change dates to your desired month/year:
+    ```javascript
+    "2026-03-01": "libre",  // March 2026
+    "2026-03-02": "ocupado",
+    ```
+  </Step>
+  
+  <Step title="Update Month Display">
+    Change the heading in `index.html` (line 107):
+    ```html
+    <h3>Febrero 2026</h3>  <!-- Change to your month -->
+    ```
+  </Step>
+  
+  <Step title="Generate Full Month">
+    Use this helper to generate a full month:
+    ```javascript
+    // Generate March 2026 (31 days)
+    const disponibilidadData = {};
+    for (let day = 1; day <= 31; day++) {
+        const date = `2026-03-${day.toString().padStart(2, '0')}`;
+        disponibilidadData[date] = "libre"; // or "ocupado"
+    }
+    ```
+  </Step>
+</Steps>
+
+<Info>
+**Production tip:** In a real application, you would load availability from a backend API or database rather than hardcoding in JavaScript.
+</Info>
+
+## Layout Customization
+
+### Section Spacing
+
+Adjust spacing between sections in `css/styles.css`:
+
+```css
+/* Current spacing: 5rem (80px) top and bottom */
+.caracteristicas {
+    padding: 5rem 0;  /* Change these values */
+}
+
+.galeria {
+    padding: 5rem 0;
+}
+
+.reservas {
+    padding: 5rem 0;
+}
+```
+
+<Tip>
+**Spacing recommendations:**
+- Tight: `3rem 0` (48px)
+- Default: `5rem 0` (80px)
+- Loose: `7rem 0` (112px)
+</Tip>
+
+### Container Width
+
+Change the maximum content width in `css/styles.css` (line 63):
+
+```css
+.container {
+    max-width: 1200px;  /* Change this value */
+    margin: 0 auto;
+    padding: 0 20px;
+}
+```
+
+**Width options:**
+- Narrow: `960px` (classic blog width)
+- Default: `1200px` (modern standard)
+- Wide: `1400px` (large screens)
+- Full: `100%` (edge-to-edge)
+
+### Grid Layout
+
+Adjust grid columns for different sections:
+
+<Accordion title="Features Grid">
+```css
+.caracteristicas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+```
+
+**Customize:**
+- `minmax(250px, 1fr)` - Change 250px to adjust card width
+- `gap: 2rem` - Space between cards
+- Force columns: `repeat(4, 1fr)` for exactly 4 columns
+</Accordion>
+
+<Accordion title="Gallery Grid">
+```css
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+}
+```
+
+**Customize:**
+- `minmax(300px, 1fr)` - Minimum image width
+- `gap: 2rem` - Space between images
+- Use `repeat(3, 1fr)` for exactly 3 columns
+</Accordion>
+
+<Accordion title="Contact Grid">
+```css
+.contacto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;  /* Two equal columns */
+    gap: 3rem;
+}
+```
+
+**Customize:**
+- `1fr 1fr` - Two equal columns
+- `2fr 1fr` - Left column twice as wide
+- `1fr` - Single column layout
+</Accordion>
+
+## Animation Customization
+
+### Transition Speed
+
+Adjust global transition speed in `css/styles.css` (line 19):
+
+```css
+:root {
+    --transition: all 0.3s ease;  /* Change duration */
+}
+```
+
+**Speed options:**
+- Fast: `0.15s` (snappy)
+- Default: `0.3s` (smooth)
+- Slow: `0.5s` (dramatic)
+
+### Hover Effects
+
+Customize hover effects for different elements:
+
+<Accordion title="Button Hover">
+```css
+.btn-primary:hover {
+    background: var(--color-primary-dark);
+    transform: translateY(-2px);  /* Lift effect */
+    box-shadow: var(--shadow-lg);
+}
+```
+
+**Options:**
+- Remove lift: Delete `transform` line
+- Increase lift: `translateY(-5px)`
+- Add scale: `transform: scale(1.05)`
+- Rotate: `transform: rotate(2deg)`
+</Accordion>
+
+<Accordion title="Card Hover">
+```css
+.caracteristica-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+}
+```
+
+**Customize:**
+- Lift more: `translateY(-20px)`
+- Scale up: Add `scale(1.05)`
+- Add rotation: `rotate(1deg)`
+- Change shadow: Use `var(--shadow)` for subtle
+</Accordion>
+
+<Accordion title="Image Hover">
+```css
+.galeria-item:hover img {
+    transform: scale(1.1);  /* Zoom effect */
+}
+```
+
+**Options:**
+- More zoom: `scale(1.2)`
+- Less zoom: `scale(1.05)`
+- No zoom: `scale(1)` or remove property
+- Grayscale to color: `filter: grayscale(100%)` → `grayscale(0%)`
+</Accordion>
+
+### Scroll Animations
+
+Modify scroll animation behavior in `js/main.js` (lines 178-206):
+
+```javascript
+function animarAlScroll() {
+    const elementos = document.querySelectorAll('.caracteristica-card, .galeria-item, .info-item');
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '0';
+                entry.target.style.transform = 'translateY(30px)';  // Start position
+                
+                setTimeout(() => {
+                    entry.target.style.transition = 'all 0.6s ease';  // Animation speed
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }, 100);
+            }
+        });
+    }, {
+        threshold: 0.1  // How much of element must be visible
+    });
+}
+```
+
+<Tip>
+**Animation customization:**
+- Change `translateY(30px)` for entry distance
+- Adjust `0.6s` for animation duration
+- Modify `threshold: 0.1` to trigger earlier/later
+- Add stagger: Increase `setTimeout` delay
+</Tip>
+
+## Mobile Responsiveness
+
+Customize mobile breakpoints in `css/styles.css` (lines 721-776):
+
+```css
+@media (max-width: 768px) {
+    /* Mobile styles */
+}
+```
+
+<Accordion title="Common Breakpoints">
+```css
+/* Extra small devices (phones) */
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+}
+
+/* Small devices (tablets portrait) */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+}
+
+/* Medium devices (tablets landscape) */
+@media (max-width: 992px) {
+    .container {
+        max-width: 960px;
+    }
+}
+
+/* Large devices (desktops) */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1140px;
+    }
+}
+```
+</Accordion>
+
+## Advanced Customizations
+
+### Add New Section
+
+<Steps>
+  <Step title="Add HTML Structure">
+    Insert new section in `index.html`:
+    ```html
+    <section id="nueva-seccion" class="nueva-seccion">
+        <div class="container">
+            <h2 class="section-title">Nueva Sección</h2>
+            <p>Tu contenido aquí...</p>
+        </div>
+    </section>
+    ```
+  </Step>
+  
+  <Step title="Add CSS Styles">
+    Style the section in `css/styles.css`:
+    ```css
+    .nueva-seccion {
+        padding: 5rem 0;
+        background: var(--color-light);
+    }
+    ```
+  </Step>
+  
+  <Step title="Add Navigation Link">
+    Add link to navigation in `index.html` (around line 28):
+    ```html
+    <li><a href="#nueva-seccion" class="nav-link">
+        <i class="fas fa-icon"></i> Nueva Sección
+    </a></li>
+    ```
+  </Step>
+</Steps>
+
+### Custom Animations
+
+Add custom keyframe animations:
+
+```css
+/* Define animation */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Apply to element */
+.mi-elemento {
+    animation: slideInLeft 1s ease-out;
+}
+```
+
+## Testing Your Customizations
+
+<Warning>
+Always test your changes on multiple devices and browsers!
+</Warning>
+
+<CardGroup cols={2}>
+  <Card title="Visual Testing" icon="eye">
+    - Check on desktop (1920x1080)
+    - Test on tablet (768x1024)
+    - Verify on mobile (375x667)
+    - Try landscape orientation
+  </Card>
+  
+  <Card title="Functional Testing" icon="check">
+    - Click all navigation links
+    - Test gallery filters
+    - Verify calendar displays
+    - Check contact links work
+  </Card>
+  
+  <Card title="Performance Testing" icon="gauge">
+    - Run Lighthouse audit
+    - Check page load time
+    - Verify image optimization
+    - Test on slow connection
+  </Card>
+  
+  <Card title="Browser Testing" icon="browsers">
+    - Chrome/Edge (Chromium)
+    - Firefox
+    - Safari (Mac/iOS)
+    - Mobile browsers
+  </Card>
+</CardGroup>
+
+## Customization Checklist
+
+Before deploying your customized site:
+
+<Steps>
+  <Step title="Branding">
+    - [ ] Updated logo and name
+    - [ ] Changed color scheme
+    - [ ] Customized fonts
+    - [ ] Added custom images
+  </Step>
+  
+  <Step title="Content">
+    - [ ] Replaced all placeholder text
+    - [ ] Updated contact information
+    - [ ] Added real gallery images
+    - [ ] Set correct availability dates
+  </Step>
+  
+  <Step title="SEO">
+    - [ ] Updated meta description
+    - [ ] Changed page title
+    - [ ] Added relevant keywords
+    - [ ] Set proper alt text for images
+  </Step>
+  
+  <Step title="Testing">
+    - [ ] Tested on mobile devices
+    - [ ] Verified in multiple browsers
+    - [ ] Checked all links work
+    - [ ] Ran accessibility audit
+  </Step>
+</Steps>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Project Structure" icon="folder-tree" href="/development/project-structure">
+    Understand the complete codebase architecture
+  </Card>
+  <Card title="Development Setup" icon="laptop-code" href="/development/setup">
+    Set up your development environment
+  </Card>
+</CardGroup>

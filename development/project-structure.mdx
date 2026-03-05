@@ -1,0 +1,381 @@
+---
+title: 'Project Structure'
+description: 'Complete file organization and architecture of Casa Rural JORCANVI'
+icon: 'folder-tree'
+---
+
+## Overview
+
+Casa Rural JORCANVI is a vanilla JavaScript frontend project built for a sustainable rural house tourism website. The project follows a clean, organized structure with separation of concerns between HTML, CSS, and JavaScript.
+
+<Info>
+This is a student project for **Proyecto Intermodular - 1º DAW** at IES Monte Naranco, demonstrating modern web development practices using vanilla technologies.
+</Info>
+
+## Directory Structure
+
+The project is organized into a simple, intuitive directory structure:
+
+```
+casa-rural-jorcanvi/
+├── index.html              # Main HTML file
+├── css/
+│   └── styles.css          # Complete stylesheet with CSS variables
+├── js/
+│   └── main.js             # All JavaScript functionality
+├── data/
+│   └── galeria.json        # Gallery data and metadata
+└── README.md               # Project documentation
+```
+
+<Note>
+The project intentionally uses a flat structure with minimal nesting to keep complexity low and maintainability high for students learning web development.
+</Note>
+
+## Core Files
+
+<CardGroup cols={2}>
+  <Card title="index.html" icon="file-code" href="#indexhtml">
+    Main HTML structure with semantic markup
+  </Card>
+  <Card title="styles.css" icon="palette" href="#stylescss">
+    Complete styling with CSS custom properties
+  </Card>
+  <Card title="main.js" icon="code" href="#mainjs">
+    Interactive functionality and dynamic content
+  </Card>
+  <Card title="galeria.json" icon="database" href="#galeriajson">
+    Gallery data with categories and metadata
+  </Card>
+</CardGroup>
+
+## File Details
+
+### index.html
+
+**Location:** Root directory  
+**Lines of code:** 226  
+**Purpose:** Main HTML document structure
+
+The HTML file follows a semantic structure with clearly defined sections:
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+  <!-- Header with navigation -->
+  <header id="header">
+  
+  <!-- Hero section -->
+  <section id="inicio" class="hero">
+  
+  <!-- Features section -->
+  <section class="caracteristicas">
+  
+  <!-- Gallery section -->
+  <section id="galeria" class="galeria">
+  
+  <!-- Booking section -->
+  <section id="reservas" class="reservas">
+  
+  <!-- Contact section -->
+  <section id="contacto" class="contacto">
+  
+  <!-- Footer -->
+  <footer class="footer">
+</html>
+```
+
+<Accordion title="Key Features in index.html">
+- **Meta tags:** SEO-optimized with description and keywords for Asturias rural tourism
+- **Navigation:** Responsive navbar with hamburger menu for mobile
+- **Hero section:** Full-screen landing with gradient overlay and animation
+- **Dynamic sections:** Gallery and calendar are populated via JavaScript
+- **External resources:** Font Awesome 6.4.0 for icons
+- **WhatsApp integration:** Floating button and direct contact links
+- **Accessibility:** Semantic HTML5 elements and proper ARIA attributes
+</Accordion>
+
+### css/styles.css
+
+**Location:** `css/` directory  
+**Lines of code:** 776  
+**Purpose:** Complete application styling
+
+The stylesheet is organized into logical sections with clear comments:
+
+```css
+/* ======================================== */
+/*   VARIABLES CSS                         */
+/* ======================================== */
+:root {
+  --color-primary: #2d7a3e;
+  --color-primary-dark: #1f5a2c;
+  --color-secondary: #f4a261;
+  --font-primary: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --transition: all 0.3s ease;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+```
+
+<Steps>
+  <Step title="CSS Variables (Lines 4-22)">
+    Global design tokens for colors, fonts, transitions, and shadows
+  </Step>
+  <Step title="Reset & Base Styles (Lines 27-58)">
+    CSS reset and foundational styles for consistent rendering
+  </Step>
+  <Step title="Utilities (Lines 63-107)">
+    Reusable classes like `.container`, `.section-title`, `.btn`
+  </Step>
+  <Step title="Component Styles (Lines 112-681)">
+    Styles for header, hero, gallery, calendar, contact, and footer
+  </Step>
+  <Step title="Responsive Design (Lines 721-776)">
+    Mobile-first responsive breakpoints for tablets and phones
+  </Step>
+</Steps>
+
+### js/main.js
+
+**Location:** `js/` directory  
+**Lines of code:** 269  
+**Purpose:** Interactive functionality and dynamic content loading
+
+The JavaScript file is organized into functional modules:
+
+```javascript
+// Data structures (lines 4-51)
+const galeriaData = [ /* 12 gallery images */ ];
+const disponibilidadData = { /* February 2026 availability */ };
+
+// Navigation system (lines 56-100)
+// Gallery filtering (lines 105-144)
+// Calendar generation (lines 149-173)
+// Scroll animations (lines 178-206)
+// Active section detection (lines 211-234)
+// Parallax effects (lines 239-245)
+```
+
+<Accordion title="JavaScript Modules Breakdown">
+**Navigation & Header** (lines 56-100)
+- Scroll-based header styling
+- Hamburger menu toggle for mobile
+- Smooth scroll navigation
+- Active link highlighting
+
+**Gallery System** (lines 105-144)
+- Dynamic image loading from `galeriaData`
+- Category filtering (todos, interior, exterior, servicios)
+- Lazy loading images for performance
+
+**Calendar Generator** (lines 149-173)
+- Dynamic calendar rendering for February 2026
+- Visual indicators for available/occupied dates
+- Interactive day tooltips
+
+**Animations** (lines 178-206)
+- Intersection Observer for scroll animations
+- Fade-in effects on elements
+- Smooth transitions for better UX
+
+**Developer Utilities** (lines 248-269)
+- Console logging for debugging
+- Load confirmation messages
+- System status information
+</Accordion>
+
+### data/galeria.json
+
+**Location:** `data/` directory  
+**Lines of code:** 129  
+**Purpose:** Gallery data storage with structured metadata
+
+JSON structure for gallery management:
+
+```json
+{
+  "galeria": [
+    {
+      "id": 1,
+      "titulo": "Salón principal",
+      "descripcion": "Amplio salón con chimenea y vistas a la montaña",
+      "categoria": "interior",
+      "url": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800",
+      "alt": "Salón principal de la casa rural con chimenea"
+    }
+  ],
+  "categorias": [ /* 4 categories */ ],
+  "metadata": { /* version, date, author */ }
+}
+```
+
+<Info>
+**Gallery Categories:**
+- **Interior** (4 images): Salón, dormitorio, cocina, baño, chimenea
+- **Exterior** (4 images): Vistas montañas, jardín, piscina, terraza
+- **Servicios** (3 images): Barbacoa, zona relax, zona juegos
+- **Total:** 12 high-quality images from Unsplash
+</Info>
+
+## Design Patterns
+
+### Separation of Concerns
+
+The project maintains clear separation between structure, presentation, and behavior:
+
+<CardGroup cols={3}>
+  <Card title="HTML" icon="file-code">
+    Semantic structure only, no inline styles or scripts
+  </Card>
+  <Card title="CSS" icon="palette">
+    All styling centralized in `styles.css` with CSS variables
+  </Card>
+  <Card title="JavaScript" icon="code">
+    Behavior and interactivity isolated in `main.js`
+  </Card>
+</CardGroup>
+
+### Data-Driven Architecture
+
+Dynamic content is driven by JavaScript data structures:
+
+```javascript
+// Gallery items loaded from data
+const galeriaData = [
+  { id: 1, titulo: "...", categoria: "interior", url: "..." }
+];
+
+// Availability calendar driven by data object
+const disponibilidadData = {
+  "2026-02-01": "libre",
+  "2026-02-02": "libre",
+  "2026-02-03": "ocupado"
+};
+```
+
+<Tip>
+This data-driven approach makes it easy to update content without touching HTML. Future improvements could load data from external APIs or CMS.
+</Tip>
+
+### Mobile-First Responsive Design
+
+Styles are written mobile-first with progressive enhancement:
+
+```css
+/* Base styles for mobile */
+.caracteristicas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+/* Enhanced layout for larger screens */
+@media (max-width: 768px) {
+  .caracteristicas-grid {
+    grid-template-columns: 1fr;
+  }
+}
+```
+
+## External Dependencies
+
+<Warning>
+The project has minimal external dependencies to keep it lightweight and educational.
+</Warning>
+
+### Font Awesome
+
+**Version:** 6.4.0  
+**CDN:** cloudflare.com  
+**Purpose:** Icons for navigation, features, and contact information
+
+```html
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+```
+
+**Icons used:**
+- `fa-leaf` - Logo and sustainability theme
+- `fa-home`, `fa-images`, `fa-calendar`, `fa-phone` - Navigation
+- `fa-heart`, `fa-star`, `fa-users` - Features section
+- `fa-whatsapp`, `fa-instagram`, `fa-facebook`, `fa-tiktok` - Social media
+
+### Unsplash Images
+
+All gallery images are sourced from Unsplash with optimized URLs (`?w=800`):
+
+```javascript
+url: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800"
+```
+
+## Code Organization Principles
+
+### CSS Organization
+
+```css
+/* 1. Variables first */
+:root { /* ... */ }
+
+/* 2. Reset and base styles */
+* { /* ... */ }
+
+/* 3. Utility classes */
+.container { /* ... */ }
+
+/* 4. Component styles (grouped by section) */
+.hero { /* ... */ }
+.galeria { /* ... */ }
+
+/* 5. Responsive last */
+@media (max-width: 768px) { /* ... */ }
+```
+
+### JavaScript Organization
+
+```javascript
+// 1. Data structures
+const galeriaData = [...];
+const disponibilidadData = {...};
+
+// 2. DOM references
+const header = document.getElementById('header');
+
+// 3. Event listeners
+window.addEventListener('scroll', () => { /* ... */ });
+
+// 4. Functions
+function cargarGaleria(categoria) { /* ... */ }
+
+// 5. Initialization
+cargarGaleria();
+generarCalendario();
+```
+
+## File Naming Conventions
+
+<Steps>
+  <Step title="HTML Files">
+    Lowercase with hyphens: `index.html`
+  </Step>
+  <Step title="CSS Files">
+    Lowercase with hyphens: `styles.css`
+  </Step>
+  <Step title="JavaScript Files">
+    Lowercase with hyphens: `main.js`
+  </Step>
+  <Step title="JSON Data Files">
+    Lowercase with hyphens: `galeria.json`
+  </Step>
+  <Step title="Directories">
+    Lowercase, no spaces: `css/`, `js/`, `data/`
+  </Step>
+</Steps>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Setup Environment" icon="laptop-code" href="/development/setup">
+    Learn how to set up your development environment
+  </Card>
+  <Card title="Customization Guide" icon="palette" href="/development/customization">
+    Discover how to customize colors, content, and images
+  </Card>
+</CardGroup>

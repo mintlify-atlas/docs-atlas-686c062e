@@ -1,0 +1,464 @@
+---
+title: 'JavaScript API Reference'
+description: 'Complete documentation of all JavaScript functions in the Casa Rural JORCANVI application'
+icon: 'code'
+---
+
+# JavaScript API Reference
+
+This reference documents all JavaScript functions available in `js/main.js`. The application uses vanilla JavaScript with modern ES6+ features for dynamic functionality.
+
+## Navigation Functions
+
+### Header Scroll Detection
+
+<ParamField path="window.scroll" type="Event Listener">
+  Automatically adds/removes the `scrolled` class to the header when the user scrolls past 50px.
+  
+  **Location:** `js/main.js:62-68`
+  
+  ```javascript
+  window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+          header.classList.add('scrolled');
+      } else {
+          header.classList.remove('scrolled');
+      }
+  });
+  ```
+  
+  **Effects:**
+  - Changes header background to white
+  - Adds shadow effect
+  - Updates logo and navigation colors
+</ParamField>
+
+### Mobile Menu Toggle
+
+<ParamField path="hamburger.click" type="Event Listener">
+  Toggles the mobile navigation menu open and closed.
+  
+  **Location:** `js/main.js:71-73`
+  
+  ```javascript
+  hamburger.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+  });
+  ```
+  
+  **Behavior:**
+  - Opens/closes mobile menu
+  - Slides menu from left side
+  - Works on screens < 768px
+</ParamField>
+
+### Smooth Navigation
+
+<ParamField path="navLink.click" type="Event Listener">
+  Handles smooth scrolling to sections and updates active navigation state.
+  
+  **Location:** `js/main.js:76-100`
+  
+  **Parameters:**
+  - `e` (Event) - Click event object
+  
+  ```javascript
+  navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+          e.preventDefault();
+          
+          // Remove active from all
+          navLinks.forEach(l => l.classList.remove('active'));
+          
+          // Add active to clicked
+          link.classList.add('active');
+          
+          // Close mobile menu
+          navMenu.classList.remove('active');
+          
+          // Smooth scroll to section
+          const targetId = link.getAttribute('href');
+          const targetSection = document.querySelector(targetId);
+          
+          if (targetSection) {
+              targetSection.scrollIntoView({
+                  behavior: 'smooth',
+                  block: 'start'
+              });
+          }
+      });
+  });
+  ```
+</ParamField>
+
+## Gallery Functions
+
+### cargarGaleria()
+
+<ParamField path="cargarGaleria" type="function">
+  Dynamically loads and filters gallery images based on category.
+  
+  **Location:** `js/main.js:105-124`
+  
+  **Parameters:**
+  - `categoria` (string, optional) - Category to filter by. Defaults to `'todos'`
+  
+  **Available Categories:**
+  - `'todos'` - All images
+  - `'interior'` - Interior spaces
+  - `'exterior'` - Outdoor areas
+  - `'servicios'` - Services and amenities
+  
+  **Returns:** `void`
+  
+  **Usage Example:**
+  ```javascript
+  // Load all images
+  cargarGaleria();
+  
+  // Load only interior images
+  cargarGaleria('interior');
+  
+  // Load only exterior images
+  cargarGaleria('exterior');
+  ```
+  
+  **Implementation:**
+  ```javascript
+  function cargarGaleria(categoria = 'todos') {
+      const galeriaGrid = document.getElementById('galeriaGrid');
+      galeriaGrid.innerHTML = '';
+      
+      const imagenesFiltradas = categoria === 'todos' 
+          ? galeriaData 
+          : galeriaData.filter(img => img.categoria === categoria);
+      
+      imagenesFiltradas.forEach(imagen => {
+          const item = document.createElement('div');
+          item.className = 'galeria-item';
+          item.innerHTML = `
+              <img src="${imagen.url}" alt="${imagen.titulo}" loading="lazy">
+              <div class="galeria-overlay">
+                  <h3>${imagen.titulo}</h3>
+              </div>
+          `;
+          galeriaGrid.appendChild(item);
+      });
+  }
+  ```
+</ParamField>
+
+### Gallery Filter Buttons
+
+<ParamField path="filtroBtn.click" type="Event Listener">
+  Handles filter button clicks to update gallery display.
+  
+  **Location:** `js/main.js:127-141`
+  
+  ```javascript
+  filtrosBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+          // Remove active from all buttons
+          filtrosBtns.forEach(b => b.classList.remove('active'));
+          
+          // Add active to clicked button
+          btn.classList.add('active');
+          
+          // Filter gallery
+          const categoria = btn.getAttribute('data-filter');
+          cargarGaleria(categoria);
+      });
+  });
+  ```
+  
+  **Data Attribute Required:**
+  ```html
+  <button class="filtro-btn" data-filter="interior">Interior</button>
+  ```
+</ParamField>
+
+## Calendar Functions
+
+### generarCalendario()
+
+<ParamField path="generarCalendario" type="function">
+  Generates a monthly booking calendar showing available and occupied dates.
+  
+  **Location:** `js/main.js:149-170`
+  
+  **Parameters:** None
+  
+  **Returns:** `void`
+  
+  **Data Source:** Uses `disponibilidadData` object with date keys and status values
+  
+  **Usage Example:**
+  ```javascript
+  // Generate calendar on page load
+  generarCalendario();
+  ```
+  
+  **Implementation:**
+  ```javascript
+  function generarCalendario() {
+      const calendario = document.getElementById('calendario');
+      
+      // Week days
+      const diasSemana = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+      diasSemana.forEach(dia => {
+          const diaElement = document.createElement('div');
+          diaElement.className = 'dia-semana';
+          diaElement.textContent = dia;
+          calendario.appendChild(diaElement);
+      });
+      
+      // Generate month days
+      Object.entries(disponibilidadData).forEach(([fecha, estado]) => {
+          const dia = parseInt(fecha.split('-')[2]);
+          const diaElement = document.createElement('div');
+          diaElement.className = `dia ${estado}`;
+          diaElement.textContent = dia;
+          diaElement.title = estado === 'libre' ? 'Disponible' : 'Ocupado';
+          calendario.appendChild(diaElement);
+      });
+  }
+  ```
+  
+  **Date Format:** `YYYY-MM-DD` (e.g., `"2026-02-15"`)
+  
+  **Status Values:**
+  - `'libre'` - Available date (green)
+  - `'ocupado'` - Booked date (red)
+</ParamField>
+
+## Animation Functions
+
+### animarAlScroll()
+
+<ParamField path="animarAlScroll" type="function">
+  Implements scroll-triggered animations for elements using Intersection Observer API.
+  
+  **Location:** `js/main.js:178-203`
+  
+  **Parameters:** None
+  
+  **Returns:** `void`
+  
+  **Animated Elements:**
+  - `.caracteristica-card` - Feature cards
+  - `.galeria-item` - Gallery items
+  - `.info-item` - Contact information items
+  
+  **Animation Effect:** Fade in + translate up (30px)
+  
+  **Implementation:**
+  ```javascript
+  function animarAlScroll() {
+      const elementos = document.querySelectorAll('.caracteristica-card, .galeria-item, .info-item');
+      
+      const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                  entry.target.style.opacity = '0';
+                  entry.target.style.transform = 'translateY(30px)';
+                  
+                  setTimeout(() => {
+                      entry.target.style.transition = 'all 0.6s ease';
+                      entry.target.style.opacity = '1';
+                      entry.target.style.transform = 'translateY(0)';
+                  }, 100);
+                  
+                  observer.unobserve(entry.target);
+              }
+          });
+      }, {
+          threshold: 0.1
+      });
+      
+      elementos.forEach(elemento => {
+          observer.observe(elemento);
+      });
+  }
+  ```
+  
+  **Threshold:** 10% of element visible triggers animation
+</ParamField>
+
+### actualizarNavActivo()
+
+<ParamField path="actualizarNavActivo" type="function">
+  Updates active navigation link based on current scroll position.
+  
+  **Location:** `js/main.js:211-232`
+  
+  **Parameters:** None
+  
+  **Returns:** `void`
+  
+  **Behavior:**
+  - Detects which section is currently in viewport
+  - Adds `active` class to corresponding navigation link
+  - Removes `active` from other links
+  - Offset: -100px to trigger slightly before section
+  
+  ```javascript
+  function actualizarNavActivo() {
+      const secciones = document.querySelectorAll('section[id]');
+      
+      window.addEventListener('scroll', () => {
+          const scrollY = window.scrollY;
+          
+          secciones.forEach(seccion => {
+              const seccionTop = seccion.offsetTop - 100;
+              const seccionHeight = seccion.offsetHeight;
+              const seccionId = seccion.getAttribute('id');
+              
+              if (scrollY > seccionTop && scrollY <= seccionTop + seccionHeight) {
+                  navLinks.forEach(link => {
+                      link.classList.remove('active');
+                      if (link.getAttribute('href') === `#${seccionId}`) {
+                          link.classList.add('active');
+                      }
+                  });
+              }
+          });
+      });
+  }
+  ```
+</ParamField>
+
+### Parallax Effect
+
+<ParamField path="parallax.scroll" type="Event Listener">
+  Applies parallax scrolling effect to the hero section.
+  
+  **Location:** `js/main.js:239-245`
+  
+  ```javascript
+  window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      const hero = document.querySelector('.hero');
+      if (hero) {
+          hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+      }
+  });
+  ```
+  
+  **Effect:** Hero section moves at 50% of scroll speed for depth effect
+</ParamField>
+
+## Data Structures
+
+### galeriaData
+
+<ResponseField name="galeriaData" type="Array<Object>">
+  Array containing all gallery images with metadata.
+  
+  **Location:** `js/main.js:4-17`
+  
+  **Structure:**
+  ```javascript
+  [
+    {
+      id: number,        // Unique identifier
+      titulo: string,    // Image title
+      categoria: string, // 'interior' | 'exterior' | 'servicios'
+      url: string        // Image URL (Unsplash)
+    }
+  ]
+  ```
+  
+  **Total Images:** 12
+</ResponseField>
+
+### disponibilidadData
+
+<ResponseField name="disponibilidadData" type="Object">
+  Object mapping dates to availability status.
+  
+  **Location:** `js/main.js:22-51`
+  
+  **Structure:**
+  ```javascript
+  {
+    "YYYY-MM-DD": "libre" | "ocupado"
+  }
+  ```
+  
+  **Example:**
+  ```javascript
+  {
+    "2026-02-01": "libre",
+    "2026-02-03": "ocupado"
+  }
+  ```
+</ResponseField>
+
+## Console Logging
+
+<Accordion title="Development Console Messages">
+  The application logs useful information to the browser console for developers:
+  
+  ```javascript
+  console.log('🏡 Casa Rural JORCANVI');
+  console.log('Proyecto Intermodular 1º DAW');
+  console.log('IES Monte Naranco - 2026');
+  console.log('✅ Web cargada correctamente');
+  console.log(`📸 ${galeriaData.length} imágenes en galería`);
+  console.log(`📅 ${Object.keys(disponibilidadData).length} días de disponibilidad`);
+  ```
+  
+  **Load Event Messages:**
+  ```
+  🚀 Sistema iniciado correctamente
+  Todos los módulos cargados:
+    ✓ Navegación responsive
+    ✓ Galería dinámica con filtros
+    ✓ Galería dinámica con filtros
+    ✓ Calendario de reservas
+    ✓ Animaciones al scroll
+    ✓ WhatsApp flotante
+  
+  👨‍💻 Desarrollado por: Equipo JORCANVI Digital
+  ```
+</Accordion>
+
+## Initialization
+
+<Note>
+  The following functions are called automatically on page load:
+  - `cargarGaleria()` - Load initial gallery
+  - `generarCalendario()` - Generate booking calendar
+  - `animarAlScroll()` - Set up scroll animations
+  - `actualizarNavActivo()` - Enable active nav detection
+</Note>
+
+## Browser Compatibility
+
+<Info>
+  This code requires modern browser features:
+  - Intersection Observer API
+  - ES6+ JavaScript (arrow functions, const/let, template literals)
+  - CSS Grid and Flexbox
+  - Smooth scrolling behavior
+</Info>
+
+## Performance Optimization
+
+<Tip>
+  Images in the gallery use `loading="lazy"` attribute for better performance:
+  ```html
+  <img src="${imagen.url}" alt="${imagen.titulo}" loading="lazy">
+  ```
+</Tip>
+
+## Source Location
+
+All JavaScript code is located in:
+
+```
+source/js/main.js
+```
+
+**Total Lines:** 269  
+**Total Functions:** 4 main functions + multiple event listeners

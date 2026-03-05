@@ -1,0 +1,417 @@
+---
+title: 'Data Structure Reference'
+description: 'JSON data structure documentation for the gallery system'
+icon: 'database'
+---
+
+# Data Structure Reference
+
+This document describes the JSON data structures used in the Casa Rural JORCANVI project, specifically the gallery data format stored in `data/galeria.json`.
+
+## Overview
+
+The gallery system uses a structured JSON format to store image metadata, categories, and project information. This enables dynamic gallery rendering with filtering capabilities.
+
+<Info>
+  **File Location:** `source/data/galeria.json`  
+  **Format:** JSON  
+  **Size:** 129 lines  
+  **Version:** 1.0
+</Info>
+
+## Root Structure
+
+The JSON file contains three main top-level properties:
+
+```json
+{
+  "galeria": [...],       // Array of gallery items
+  "categorias": [...],    // Array of category definitions
+  "metadata": {...}       // Project metadata
+}
+```
+
+## Gallery Items
+
+### galeria Array
+
+<ResponseField name="galeria" type="Array<GalleryItem>">
+  Main array containing all gallery images with their metadata.
+  
+  **Total Items:** 12 images
+  
+  **Location:** `galeria.json:2-99`
+</ResponseField>
+
+### GalleryItem Object
+
+Each item in the `galeria` array follows this structure:
+
+<ParamField path="id" type="number" required>
+  Unique identifier for the gallery item.
+  
+  **Example:** `1`, `2`, `3`
+  
+  **Range:** 1-12
+</ParamField>
+
+<ParamField path="titulo" type="string" required>
+  Display title for the image.
+  
+  **Examples:**
+  - `"Salón principal"`
+  - `"Dormitorio doble"`
+  - `"Vista montañas"`
+  
+  **Used in:** Gallery overlay, image captions
+</ParamField>
+
+<ParamField path="descripcion" type="string" required>
+  Detailed description of the space or feature shown in the image.
+  
+  **Examples:**
+  - `"Amplio salón con chimenea y vistas a la montaña"`
+  - `"Habitación acogedora con cama de matrimonio"`
+  - `"Impresionantes vistas de los Picos de Europa"`
+</ParamField>
+
+<ParamField path="categoria" type="string" required>
+  Category classification for filtering.
+  
+  **Allowed Values:**
+  - `"interior"` - Interior spaces of the house
+  - `"exterior"` - Outdoor areas and views
+  - `"servicios"` - Amenities and services
+  
+  **Usage:** Used by `cargarGaleria(categoria)` function for filtering
+</ParamField>
+
+<ParamField path="url" type="string" required>
+  Image URL pointing to the hosted image.
+  
+  **Format:** `https://images.unsplash.com/photo-{id}?w=800`
+  
+  **Example:** `"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800"`
+  
+  **Resolution:** 800px width (responsive)
+</ParamField>
+
+<ParamField path="alt" type="string" required>
+  Alternative text for accessibility and SEO.
+  
+  **Examples:**
+  - `"Salón principal de la casa rural con chimenea"`
+  - `"Dormitorio doble con decoración rústica"`
+  - `"Vista panorámica de las montañas asturianas"`
+  
+  **Importance:** Required for accessibility compliance
+</ParamField>
+
+### Complete Gallery Item Example
+
+<Accordion title="View Complete Example">
+  ```json
+  {
+    "id": 1,
+    "titulo": "Salón principal",
+    "descripcion": "Amplio salón con chimenea y vistas a la montaña",
+    "categoria": "interior",
+    "url": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800",
+    "alt": "Salón principal de la casa rural con chimenea"
+  }
+  ```
+</Accordion>
+
+## Categories
+
+### categorias Array
+
+<ResponseField name="categorias" type="Array<Category>">
+  Array defining all available gallery categories.
+  
+  **Total Categories:** 4 (including "Todas")
+  
+  **Location:** `galeria.json:100-121`
+</ResponseField>
+
+### Category Object
+
+Each category follows this structure:
+
+<ParamField path="id" type="string" required>
+  Unique identifier matching the filter value.
+  
+  **Values:**
+  - `"todos"` - All images
+  - `"interior"` - Interior spaces
+  - `"exterior"` - Outdoor areas
+  - `"servicios"` - Services and amenities
+</ParamField>
+
+<ParamField path="nombre" type="string" required>
+  Display name for the category.
+  
+  **Examples:**
+  - `"Todas"`
+  - `"Interior"`
+  - `"Exterior"`
+  - `"Servicios"`
+</ParamField>
+
+<ParamField path="descripcion" type="string" required>
+  Brief description of what the category includes.
+  
+  **Examples:**
+  - `"Ver todas las imágenes"`
+  - `"Espacios interiores de la casa"`
+  - `"Jardines, piscina y vistas"`
+  - `"Barbacoa, zona de juegos, relax"`
+</ParamField>
+
+### Categories Example
+
+<Accordion title="View Complete Categories Array">
+  ```json
+  "categorias": [
+    {
+      "id": "todos",
+      "nombre": "Todas",
+      "descripcion": "Ver todas las imágenes"
+    },
+    {
+      "id": "interior",
+      "nombre": "Interior",
+      "descripcion": "Espacios interiores de la casa"
+    },
+    {
+      "id": "exterior",
+      "nombre": "Exterior",
+      "descripcion": "Jardines, piscina y vistas"
+    },
+    {
+      "id": "servicios",
+      "nombre": "Servicios",
+      "descripcion": "Barbacoa, zona de juegos, relax"
+    }
+  ]
+  ```
+</Accordion>
+
+## Metadata
+
+### metadata Object
+
+<ResponseField name="metadata" type="Object">
+  Project metadata and versioning information.
+  
+  **Location:** `galeria.json:122-128`
+</ResponseField>
+
+<ParamField path="version" type="string">
+  Data structure version number.
+  
+  **Current:** `"1.0"`
+</ParamField>
+
+<ParamField path="fecha_actualizacion" type="string">
+  Last update date in ISO format.
+  
+  **Format:** `YYYY-MM-DD`
+  
+  **Current:** `"2026-01-21"`
+</ParamField>
+
+<ParamField path="total_imagenes" type="number">
+  Total count of images in the gallery.
+  
+  **Current:** `12`
+</ParamField>
+
+<ParamField path="autor" type="string">
+  Team or author name.
+  
+  **Current:** `"Equipo JORCANVI Digital"`
+</ParamField>
+
+<ParamField path="proyecto" type="string">
+  Project identification.
+  
+  **Current:** `"Proyecto Intermodular DAW1B"`
+</ParamField>
+
+### Metadata Example
+
+<Accordion title="View Complete Metadata">
+  ```json
+  "metadata": {
+    "version": "1.0",
+    "fecha_actualizacion": "2026-01-21",
+    "total_imagenes": 12,
+    "autor": "Equipo JORCANVI Digital",
+    "proyecto": "Proyecto Intermodular DAW1B"
+  }
+  ```
+</Accordion>
+
+## Image Distribution by Category
+
+<CardGroup cols={3}>
+  <Card title="Interior" icon="house">
+    **5 images**
+    
+    Salón, dormitorios, cocina, baño, chimenea
+  </Card>
+  
+  <Card title="Exterior" icon="tree">
+    **5 images**
+    
+    Vistas, jardín, piscina, terraza
+  </Card>
+  
+  <Card title="Servicios" icon="screwdriver-wrench">
+    **3 images**
+    
+    Barbacoa, zona relax, juegos
+  </Card>
+</CardGroup>
+
+## Usage in JavaScript
+
+### Loading Data
+
+In the current implementation, gallery data is embedded directly in `main.js` as `galeriaData`. For production, you would fetch it from the JSON file:
+
+<Accordion title="Example: Fetching Gallery Data">
+  ```javascript
+  // Production approach
+  async function loadGalleryData() {
+    try {
+      const response = await fetch('/data/galeria.json');
+      const data = await response.json();
+      return data.galeria;
+    } catch (error) {
+      console.error('Error loading gallery:', error);
+      return [];
+    }
+  }
+  
+  // Use the data
+  loadGalleryData().then(galeria => {
+    cargarGaleria('todos');
+  });
+  ```
+</Accordion>
+
+### Filtering by Category
+
+<Accordion title="Example: Filter Implementation">
+  ```javascript
+  // Filter gallery by category
+  function filterGallery(data, category) {
+    if (category === 'todos') {
+      return data.galeria;
+    }
+    return data.galeria.filter(item => item.categoria === category);
+  }
+  
+  // Usage
+  const interiorImages = filterGallery(galleryData, 'interior');
+  console.log(`Found ${interiorImages.length} interior images`);
+  ```
+</Accordion>
+
+### Creating Gallery HTML
+
+<Accordion title="Example: Rendering Gallery Items">
+  ```javascript
+  function renderGalleryItem(item) {
+    return `
+      <div class="galeria-item" data-category="${item.categoria}">
+        <img 
+          src="${item.url}" 
+          alt="${item.alt}" 
+          loading="lazy"
+        >
+        <div class="galeria-overlay">
+          <h3>${item.titulo}</h3>
+          <p>${item.descripcion}</p>
+        </div>
+      </div>
+    `;
+  }
+  
+  // Render all items
+  const galleryHTML = galeria.map(renderGalleryItem).join('');
+  document.getElementById('galeriaGrid').innerHTML = galleryHTML;
+  ```
+</Accordion>
+
+## Data Validation
+
+<Note>
+  All gallery items should be validated to ensure:
+  - Unique `id` values
+  - Valid `categoria` values (interior, exterior, servicios)
+  - Accessible URLs
+  - Non-empty `alt` text for accessibility
+</Note>
+
+## Best Practices
+
+<Tip>
+  **Image Optimization:**
+  - All images are served at 800px width
+  - Use lazy loading: `loading="lazy"`
+  - Provide descriptive alt text
+  - Consider WebP format for better compression
+</Tip>
+
+<Tip>
+  **Data Management:**
+  - Keep `total_imagenes` in metadata synchronized with actual array length
+  - Update `fecha_actualizacion` when modifying data
+  - Maintain consistent ID numbering
+</Tip>
+
+## Schema Summary
+
+```typescript
+interface GalleryData {
+  galeria: GalleryItem[];
+  categorias: Category[];
+  metadata: Metadata;
+}
+
+interface GalleryItem {
+  id: number;
+  titulo: string;
+  descripcion: string;
+  categoria: 'interior' | 'exterior' | 'servicios';
+  url: string;
+  alt: string;
+}
+
+interface Category {
+  id: string;
+  nombre: string;
+  descripcion: string;
+}
+
+interface Metadata {
+  version: string;
+  fecha_actualizacion: string;
+  total_imagenes: number;
+  autor: string;
+  proyecto: string;
+}
+```
+
+## Source Location
+
+```
+source/data/galeria.json
+```
+
+**Total Lines:** 129  
+**Format:** JSON  
+**Encoding:** UTF-8

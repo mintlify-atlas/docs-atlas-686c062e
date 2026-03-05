@@ -1,0 +1,624 @@
+---
+title: 'GitHub Pages Deployment'
+description: 'Complete step-by-step guide to deploy Casa Rural JORCANVI to GitHub Pages'
+icon: 'github'
+---
+
+## Overview
+
+GitHub Pages is a free static site hosting service that takes HTML, CSS, and JavaScript files directly from your GitHub repository and publishes them as a website. It's perfect for the Casa Rural JORCANVI project.
+
+<Info>
+  GitHub Pages is **completely free** for public repositories and includes SSL certificates automatically.
+</Info>
+
+## Prerequisites
+
+Before you begin, ensure you have:
+
+<Steps>
+  <Step title="GitHub Account">
+    Create a free account at [github.com](https://github.com) if you don't have one
+  </Step>
+  
+  <Step title="Repository Created">
+    Your Casa Rural JORCANVI project should be in a GitHub repository
+  </Step>
+  
+  <Step title="Code Pushed">
+    All your HTML, CSS, and JavaScript files are committed and pushed to GitHub
+  </Step>
+</Steps>
+
+## Deployment Methods
+
+There are two main ways to deploy to GitHub Pages:
+
+<CardGroup cols={2}>
+  <Card title="Method 1: GitHub Settings" icon="gear">
+    Enable GitHub Pages through repository settings (Recommended for beginners)
+  </Card>
+  
+  <Card title="Method 2: GitHub Actions" icon="bolt">
+    Use automated workflows for more control (Advanced)
+  </Card>
+</CardGroup>
+
+---
+
+## Method 1: Deploy via Settings (Recommended)
+
+This is the simplest method and perfect for static websites.
+
+<Steps>
+  <Step title="Navigate to Repository Settings">
+    1. Go to your repository on GitHub
+    2. Click the **Settings** tab (requires repository admin access)
+    3. Scroll down to the **Pages** section in the left sidebar
+    
+    <Note>
+      If you don't see the Settings tab, you may not have admin access to the repository.
+    </Note>
+  </Step>
+  
+  <Step title="Configure Source">
+    Under **Build and deployment**, configure the source:
+    
+    - **Source**: Select "Deploy from a branch"
+    - **Branch**: Select your main branch (usually `main` or `master`)
+    - **Folder**: Choose root (`/`) if your HTML files are in the root directory, or `/docs` if they're in a docs folder
+    
+    <Tip>
+      For Casa Rural JORCANVI, if your `index.html` is in the root directory, select `/` (root).
+    </Tip>
+  </Step>
+  
+  <Step title="Save and Deploy">
+    Click **Save**. GitHub will automatically start building and deploying your site.
+    
+    You'll see a message: "Your site is ready to be published at `https://username.github.io/repository-name/`"
+  </Step>
+  
+  <Step title="Wait for Deployment">
+    The initial deployment takes 1-2 minutes. Refresh the Settings page to see the status.
+    
+    Once complete, you'll see: "Your site is live at `https://username.github.io/repository-name/`"
+  </Step>
+  
+  <Step title="Visit Your Site">
+    Click the URL or navigate to `https://username.github.io/repository-name/` to see your live site!
+  </Step>
+</Steps>
+
+<Warning>
+  Your repository must be **public** to use GitHub Pages for free. Private repositories require a paid GitHub plan.
+</Warning>
+
+### Deployment Workflow
+
+After initial setup, every time you push changes to your configured branch:
+
+```bash
+git add .
+git commit -m "Update website content"
+git push origin main
+```
+
+GitHub Pages will automatically rebuild and redeploy your site within 1-2 minutes.
+
+---
+
+## Method 2: Deploy via GitHub Actions
+
+GitHub Actions provides more control and is useful for projects that need build steps or custom deployment workflows.
+
+<Info>
+  This method is optional. Use it if you need preprocessing, minification, or other build steps.
+</Info>
+
+<Steps>
+  <Step title="Enable GitHub Actions for Pages">
+    1. Go to **Settings** → **Pages**
+    2. Under **Source**, select **GitHub Actions**
+  </Step>
+  
+  <Step title="Create Workflow File">
+    Create a new file in your repository: `.github/workflows/deploy.yml`
+    
+    <CodeGroup>
+    ```yaml deploy.yml
+    name: Deploy to GitHub Pages
+    
+    on:
+      push:
+        branches:
+          - main  # Trigger on push to main branch
+      workflow_dispatch:  # Allow manual trigger
+    
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    
+    concurrency:
+      group: "pages"
+      cancel-in-progress: false
+    
+    jobs:
+      deploy:
+        environment:
+          name: github-pages
+          url: ${{ steps.deployment.outputs.page_url }}
+        runs-on: ubuntu-latest
+        steps:
+          - name: Checkout
+            uses: actions/checkout@v4
+          
+          - name: Setup Pages
+            uses: actions/configure-pages@v4
+          
+          - name: Upload artifact
+            uses: actions/upload-pages-artifact@v3
+            with:
+              path: '.'  # Upload entire repository
+          
+          - name: Deploy to GitHub Pages
+            id: deployment
+            uses: actions/deploy-pages@v4
+    ```
+    
+    ```yaml deploy-with-build.yml
+    # If you need to build/minify assets first
+    name: Build and Deploy
+    
+    on:
+      push:
+        branches:
+          - main
+    
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    
+    jobs:
+      build-and-deploy:
+        runs-on: ubuntu-latest
+        steps:
+          - name: Checkout
+            uses: actions/checkout@v4
+          
+          - name: Setup Node.js
+            uses: actions/setup-node@v4
+            with:
+              node-version: '18'
+          
+          - name: Install dependencies
+            run: npm install
+          
+          - name: Build
+            run: npm run build
+          
+          - name: Setup Pages
+            uses: actions/configure-pages@v4
+          
+          - name: Upload artifact
+            uses: actions/upload-pages-artifact@v3
+            with:
+              path: './dist'  # Upload build output
+          
+          - name: Deploy to GitHub Pages
+            uses: actions/deploy-pages@v4
+    ```
+    </CodeGroup>
+  </Step>
+  
+  <Step title="Commit and Push Workflow">
+    ```bash
+    git add .github/workflows/deploy.yml
+    git commit -m "Add GitHub Actions deployment workflow"
+    git push origin main
+    ```
+  </Step>
+  
+  <Step title="Monitor Deployment">
+    1. Go to the **Actions** tab in your repository
+    2. You'll see the workflow running
+    3. Click on the workflow to see detailed logs
+    4. Once complete (green checkmark), your site is deployed
+  </Step>
+</Steps>
+
+---
+
+## Project Structure Considerations
+
+### File Organization
+
+GitHub Pages expects your `index.html` to be in the root directory or deployment folder:
+
+<CodeGroup>
+```text Correct Structure (Root)
+casa-rural-jorcanvi/
+├── index.html          ← Main entry point
+├── about.html
+├── contact.html
+├── css/
+│   └── styles.css
+├── js/
+│   └── script.js
+├── images/
+│   └── ...
+└── README.md
+```
+
+```text Correct Structure (Docs Folder)
+casa-rural-jorcanvi/
+├── docs/
+│   ├── index.html      ← Main entry point
+│   ├── about.html
+│   ├── css/
+│   ├── js/
+│   └── images/
+├── src/                 ← Development files (not deployed)
+└── README.md
+```
+</CodeGroup>
+
+### Path Considerations
+
+<Warning>
+  **Important:** Your site will be served from `https://username.github.io/repository-name/`, not from the root domain.
+</Warning>
+
+This means you need to adjust your paths:
+
+<CodeGroup>
+```html Absolute Paths (Incorrect)
+<!-- DON'T use absolute paths from root -->
+<link rel="stylesheet" href="/css/styles.css">
+<script src="/js/script.js"></script>
+<img src="/images/logo.png" alt="Logo">
+```
+
+```html Relative Paths (Correct)
+<!-- DO use relative paths -->
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/script.js"></script>
+<img src="images/logo.png" alt="Logo">
+
+<!-- Or relative with ./ -->
+<link rel="stylesheet" href="./css/styles.css">
+```
+
+```html Base Tag Solution
+<!-- Alternative: Use base tag in <head> -->
+<base href="https://username.github.io/repository-name/">
+
+<!-- Then you can use root-relative paths -->
+<link rel="stylesheet" href="/css/styles.css">
+```
+</CodeGroup>
+
+<Tip>
+  Use relative paths (without leading `/`) for maximum compatibility across different hosting environments.
+</Tip>
+
+---
+
+## Testing Your Deployment
+
+After deployment, thoroughly test your site:
+
+<Steps>
+  <Step title="Check All Pages Load">
+    Navigate to each page of your site and ensure they load correctly
+  </Step>
+  
+  <Step title="Verify Links">
+    Click all internal links to ensure they work with the GitHub Pages URL structure
+  </Step>
+  
+  <Step title="Test Images and Assets">
+    Confirm all images, CSS, and JavaScript files load properly
+  </Step>
+  
+  <Step title="Check Mobile Responsiveness">
+    Test on different devices or use browser developer tools
+  </Step>
+  
+  <Step title="Verify Forms (if applicable)">
+    Test any contact forms or interactive elements
+  </Step>
+</Steps>
+
+### Common Issues and Solutions
+
+<CardGroup cols={1}>
+  <Card title="404 Error on Pages" icon="circle-xmark">
+    **Problem:** Pages show 404 error
+    
+    **Solutions:**
+    - Ensure file names match exactly (case-sensitive)
+    - Check that all HTML files are in the correct directory
+    - Verify branch and folder settings in GitHub Pages settings
+  </Card>
+  
+  <Card title="CSS/JS Not Loading" icon="circle-xmark">
+    **Problem:** Styles and scripts don't work
+    
+    **Solutions:**
+    - Use relative paths instead of absolute paths
+    - Check browser console for 404 errors
+    - Verify file paths are correct and case-sensitive
+    - Clear browser cache and hard reload (Ctrl+Shift+R)
+  </Card>
+  
+  <Card title="Images Not Displaying" icon="circle-xmark">
+    **Problem:** Images show broken links
+    
+    **Solutions:**
+    - Check image paths are relative
+    - Ensure image files are committed to repository
+    - Verify image file extensions match exactly
+    - Check file size limits (repositories have 1GB limit)
+  </Card>
+  
+  <Card title="Changes Not Showing" icon="circle-xmark">
+    **Problem:** Updates don't appear on live site
+    
+    **Solutions:**
+    - Wait 2-3 minutes for GitHub to rebuild
+    - Check Actions tab for deployment status
+    - Clear browser cache (Ctrl+Shift+R)
+    - Verify changes were actually pushed to GitHub
+  </Card>
+</CardGroup>
+
+---
+
+## Updating Your Site
+
+Make updates to your site with a simple Git workflow:
+
+<Steps>
+  <Step title="Make Changes Locally">
+    Edit your HTML, CSS, or JavaScript files in your local editor
+  </Step>
+  
+  <Step title="Test Locally">
+    Open your files in a browser to test changes before deploying
+    
+    <Tip>
+      Use a local server for testing: `python -m http.server 8000` or use VS Code's Live Server extension
+    </Tip>
+  </Step>
+  
+  <Step title="Commit Changes">
+    ```bash
+    git add .
+    git commit -m "Update homepage content and styling"
+    ```
+  </Step>
+  
+  <Step title="Push to GitHub">
+    ```bash
+    git push origin main
+    ```
+  </Step>
+  
+  <Step title="Wait for Deployment">
+    GitHub Pages will automatically rebuild your site in 1-2 minutes
+  </Step>
+</Steps>
+
+<CodeGroup>
+```bash Quick Update
+# Make your changes, then:
+git add .
+git commit -m "Your update description"
+git push
+```
+
+```bash Update Specific Files
+# Update only specific files:
+git add index.html css/styles.css
+git commit -m "Update homepage and styles"
+git push
+```
+</CodeGroup>
+
+---
+
+## Custom 404 Page
+
+Create a custom 404 error page for better user experience:
+
+<Steps>
+  <Step title="Create 404.html">
+    Create a file named `404.html` in your root directory
+  </Step>
+  
+  <Step title="Design Your Page">
+    <CodeGroup>
+    ```html 404.html
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Página No Encontrada - Casa Rural JORCANVI</title>
+        <link rel="stylesheet" href="css/styles.css">
+        <style>
+            .error-container {
+                text-align: center;
+                padding: 100px 20px;
+                max-width: 600px;
+                margin: 0 auto;
+            }
+            .error-code {
+                font-size: 120px;
+                font-weight: bold;
+                color: #333;
+                margin: 0;
+            }
+            .error-message {
+                font-size: 24px;
+                color: #666;
+                margin: 20px 0;
+            }
+            .back-home {
+                display: inline-block;
+                padding: 12px 30px;
+                background-color: #4CAF50;
+                color: white;
+                text-decoration: none;
+                border-radius: 5px;
+                margin-top: 20px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="error-container">
+            <h1 class="error-code">404</h1>
+            <p class="error-message">Lo sentimos, la página que buscas no existe.</p>
+            <p>Puede que la página haya sido movida o eliminada.</p>
+            <a href="index.html" class="back-home">Volver al Inicio</a>
+        </div>
+    </body>
+    </html>
+    ```
+    </CodeGroup>
+  </Step>
+  
+  <Step title="Commit and Deploy">
+    ```bash
+    git add 404.html
+    git commit -m "Add custom 404 page"
+    git push
+    ```
+  </Step>
+</Steps>
+
+<Info>
+  GitHub Pages automatically serves your `404.html` file when users try to access non-existent pages.
+</Info>
+
+---
+
+## Performance Optimization
+
+Optimize your GitHub Pages site for better performance:
+
+<CardGroup cols={2}>
+  <Card title="Image Optimization" icon="image">
+    - Compress images before uploading
+    - Use appropriate formats (WebP, JPEG, PNG)
+    - Implement lazy loading for images
+    - Keep images under 1MB each
+  </Card>
+  
+  <Card title="Code Minification" icon="code">
+    - Minify CSS and JavaScript files
+    - Remove unused code
+    - Combine multiple CSS/JS files
+    - Use compression tools
+  </Card>
+  
+  <Card title="Caching" icon="clock">
+    - GitHub Pages automatically caches static assets
+    - Use cache-busting for updates (e.g., `styles.css?v=2`)
+    - Leverage browser caching
+  </Card>
+  
+  <Card title="CDN Usage" icon="network-wired">
+    - GitHub Pages uses Fastly CDN automatically
+    - No additional configuration needed
+    - Global distribution included for free
+  </Card>
+</CardGroup>
+
+---
+
+## Security Best Practices
+
+<Warning>
+  **Never commit sensitive information** like API keys, passwords, or personal data to your repository.
+</Warning>
+
+<Steps>
+  <Step title="Review Files Before Committing">
+    Always check what you're committing:
+    ```bash
+    git status
+    git diff
+    ```
+  </Step>
+  
+  <Step title="Use .gitignore">
+    Create a `.gitignore` file to exclude sensitive files:
+    ```text .gitignore
+    .env
+    .env.local
+    config.json
+    *.key
+    *.pem
+    node_modules/
+    .DS_Store
+    ```
+  </Step>
+  
+  <Step title="Enable HTTPS">
+    GitHub Pages automatically provides HTTPS. Ensure it's enforced:
+    - Go to Settings → Pages
+    - Check "Enforce HTTPS"
+  </Step>
+</Steps>
+
+---
+
+## Monitoring and Analytics
+
+Track your site's performance and visitors:
+
+<CardGroup cols={2}>
+  <Card title="Google Analytics" icon="chart-line">
+    Add Google Analytics to track visitors:
+    
+    ```html
+    <!-- Add to <head> of all pages -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'GA_MEASUREMENT_ID');
+    </script>
+    ```
+  </Card>
+  
+  <Card title="GitHub Insights" icon="github">
+    View traffic data in your repository:
+    - Go to **Insights** → **Traffic**
+    - See page views and unique visitors
+    - View popular content and referrers
+  </Card>
+</CardGroup>
+
+---
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Configure Custom Domain" icon="globe" href="/deployment/custom-domain">
+    Make your site professional with a custom domain
+  </Card>
+  
+  <Card title="Explore Hosting Options" icon="server" href="/deployment/hosting-options">
+    Compare other hosting platforms
+  </Card>
+</CardGroup>
+
+<Tip>
+  Congratulations! Your Casa Rural JORCANVI website is now live on the internet. Share your URL with friends, family, and in your portfolio.
+</Tip>

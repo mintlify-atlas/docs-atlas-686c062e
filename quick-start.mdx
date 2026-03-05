@@ -1,0 +1,573 @@
+---
+title: "Quick Start Guide"
+description: "Get Casa Rural JORCANVI running locally in minutes"
+icon: "rocket"
+---
+
+## Overview
+
+This guide will help you set up and run the Casa Rural JORCANVI website on your local machine. Since this is a vanilla HTML/CSS/JavaScript project, the setup is straightforward with no build tools or dependencies required.
+
+<Note>
+  **Prerequisites**: You only need a modern web browser and a local web server (or a code editor with live server capability).
+</Note>
+
+---
+
+## Installation Methods
+
+Choose your preferred method to get started:
+
+<CardGroup cols={2}>
+  <Card title="VS Code Live Server" icon="code">
+    Recommended for development
+  </Card>
+  <Card title="Python HTTP Server" icon="terminal">
+    No extensions needed
+  </Card>
+  <Card title="Node.js http-server" icon="node">
+    Fast and lightweight
+  </Card>
+  <Card title="Direct File Opening" icon="browser">
+    Quick preview (limited functionality)
+  </Card>
+</CardGroup>
+
+---
+
+## Method 1: VS Code Live Server (Recommended)
+
+<Steps>
+  <Step title="Clone or Download the Project">
+    Get the source code from your repository:
+    
+    ```bash
+    git clone <repository-url>
+    cd casa-rural-jorcanvi
+    ```
+    
+    Or download and extract the ZIP file to your local machine.
+  </Step>
+
+  <Step title="Open in VS Code">
+    Open the project folder in Visual Studio Code:
+    
+    ```bash
+    code .
+    ```
+    
+    Or use **File → Open Folder** from VS Code menu.
+  </Step>
+
+  <Step title="Install Live Server Extension">
+    If you haven't already, install the **Live Server** extension:
+    
+    1. Open Extensions panel (`Ctrl+Shift+X` or `Cmd+Shift+X`)
+    2. Search for "Live Server" by Ritwick Dey
+    3. Click **Install**
+  </Step>
+
+  <Step title="Launch the Server">
+    Right-click on `index.html` and select **"Open with Live Server"**
+    
+    Or click the **"Go Live"** button in the VS Code status bar.
+    
+    <Info>
+      The site will automatically open in your default browser at `http://127.0.0.1:5500`
+    </Info>
+  </Step>
+</Steps>
+
+<Tip>
+  **Live Reload**: Any changes you make to HTML, CSS, or JS files will automatically refresh the browser!
+</Tip>
+
+---
+
+## Method 2: Python HTTP Server
+
+<Steps>
+  <Step title="Navigate to Project Directory">
+    Open your terminal and navigate to the project folder:
+    
+    ```bash
+    cd /path/to/casa-rural-jorcanvi
+    ```
+  </Step>
+
+  <Step title="Start Python Server">
+    Run the appropriate command based on your Python version:
+    
+    **Python 3.x:**
+    ```bash
+    python -m http.server 8000
+    ```
+    
+    **Python 2.x:**
+    ```bash
+    python -m SimpleHTTPServer 8000
+    ```
+    
+    You should see output like:
+    ```
+    Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/) ...
+    ```
+  </Step>
+
+  <Step title="Open in Browser">
+    Navigate to:
+    ```
+    http://localhost:8000
+    ```
+    
+    The `index.html` file will load automatically.
+  </Step>
+
+  <Step title="Stop the Server">
+    Press `Ctrl+C` in the terminal when you're done.
+  </Step>
+</Steps>
+
+---
+
+## Method 3: Node.js http-server
+
+<Steps>
+  <Step title="Install http-server (One-time)">
+    Install the http-server package globally:
+    
+    ```bash
+    npm install -g http-server
+    ```
+  </Step>
+
+  <Step title="Navigate to Project Directory">
+    ```bash
+    cd /path/to/casa-rural-jorcanvi
+    ```
+  </Step>
+
+  <Step title="Start the Server">
+    ```bash
+    http-server -p 8080
+    ```
+    
+    Or simply:
+    ```bash
+    http-server
+    ```
+    
+    (Default port is 8080)
+  </Step>
+
+  <Step title="Access the Site">
+    Open your browser and go to:
+    ```
+    http://localhost:8080
+    ```
+  </Step>
+</Steps>
+
+<Info>
+  **Additional Options**: Use `http-server -o` to automatically open the browser, or `http-server -c-1` to disable caching during development.
+</Info>
+
+---
+
+## Method 4: Direct File Opening
+
+<Warning>
+  This method has limitations - some features may not work due to browser CORS policies.
+</Warning>
+
+<Steps>
+  <Step title="Locate index.html">
+    Find the `index.html` file in your project folder.
+  </Step>
+
+  <Step title="Open in Browser">
+    **Option A**: Double-click the file
+    
+    **Option B**: Right-click → Open With → Your Browser
+    
+    **Option C**: Drag and drop into browser window
+  </Step>
+
+  <Step title="Known Limitations">
+    - JSON data may not load due to CORS restrictions
+    - Some JavaScript features might be blocked
+    - File:// protocol limitations apply
+    
+    **Use this method only for quick HTML/CSS previews.**
+  </Step>
+</Steps>
+
+---
+
+## Project Structure
+
+Once you have the server running, here's what you're working with:
+
+```
+casa-rural-jorcanvi/
+├── index.html              # Main HTML file
+├── css/
+│   └── styles.css         # All styling
+├── js/
+│   └── main.js            # JavaScript functionality
+├── data/
+│   └── galeria.json       # Gallery images data
+├── assets/
+│   └── images/            # Local images (if any)
+└── README.md              # Project documentation
+```
+
+<CardGroup cols={2}>
+  <Card title="index.html" icon="file-code">
+    Main entry point with semantic HTML structure
+  </Card>
+  <Card title="css/styles.css" icon="paintbrush">
+    776 lines of organized, commented CSS
+  </Card>
+  <Card title="js/main.js" icon="js">
+    269 lines of vanilla JavaScript
+  </Card>
+  <Card title="data/galeria.json" icon="database">
+    JSON data for dynamic gallery
+  </Card>
+</CardGroup>
+
+---
+
+## Verify Installation
+
+Confirm everything is working correctly:
+
+<Steps>
+  <Step title="Check the Hero Section">
+    You should see the animated hero section with:
+    - "Casa Rural JORCANVI" title
+    - Subtitle: "Tu refugio sostenible en el corazón de Asturias"
+    - Green gradient background with subtle zoom animation
+  </Step>
+
+  <Step title="Test Navigation">
+    Click the navigation links:
+    - **Inicio** → Scrolls to top
+    - **Galería** → Scrolls to gallery section
+    - **Reservas** → Scrolls to booking calendar
+    - **Contacto** → Scrolls to contact section
+    
+    The active link should highlight in green.
+  </Step>
+
+  <Step title="Test Gallery Filters">
+    In the gallery section, click the filter buttons:
+    - **Todos** → Shows all 12 images
+    - **Interior** → Shows interior photos
+    - **Exterior** → Shows outdoor photos
+    - **Servicios** → Shows amenities
+    
+    Images should filter smoothly.
+  </Step>
+
+  <Step title="Check Calendar Display">
+    The booking calendar should show:
+    - Days of the week (L, M, X, J, V, S, D)
+    - February 2026 dates
+    - Color-coded availability (green = available, red = occupied)
+    - Hover effects on dates
+  </Step>
+
+  <Step title="Test Responsive Design">
+    Resize your browser window or use DevTools:
+    - Mobile: Hamburger menu should appear
+    - Tablet: Grids should adjust
+    - Desktop: Full navigation visible
+  </Step>
+
+  <Step title="Console Verification">
+    Open Browser DevTools (`F12`) and check the Console tab:
+    
+    You should see:
+    ```
+    🏡 Casa Rural JORCANVI
+    Proyecto Intermodular 1º DAW
+    IES Monte Naranco - 2026
+    
+    ✅ Web cargada correctamente
+    📸 12 imágenes en galería
+    📅 28 días de disponibilidad
+    
+    🚀 Sistema iniciado correctamente
+    Todos los módulos cargados:
+      ✓ Navegación responsive
+      ✓ Galería dinámica con filtros
+      ✓ Calendario de reservas
+      ✓ Animaciones al scroll
+      ✓ WhatsApp flotante
+    
+    👨‍💻 Desarrollado por: Equipo JORCANVI Digital
+    ```
+  </Step>
+</Steps>
+
+<Tip>
+  If you don't see the console messages, there may be a JavaScript error. Check the Console for red error messages.
+</Tip>
+
+---
+
+## Testing Features
+
+Interactive checklist of features to test:
+
+### Navigation
+- [ ] Fixed header appears on page load
+- [ ] Header changes style after scrolling 50px
+- [ ] Smooth scroll animation to sections
+- [ ] Active link highlights current section
+- [ ] Mobile hamburger menu toggles navigation
+
+### Gallery
+- [ ] 12 images load on page load
+- [ ] Filter buttons work (Todos, Interior, Exterior, Servicios)
+- [ ] Hover effect shows image title overlay
+- [ ] Images scale on hover
+- [ ] Lazy loading works (check Network tab)
+
+### Calendar
+- [ ] Calendar displays current month (Febrero 2026)
+- [ ] Available dates show in green
+- [ ] Occupied dates show in red
+- [ ] Hover effect scales dates
+- [ ] Tooltips show "Disponible" or "Ocupado"
+
+### Animations
+- [ ] Hero section background zooms slowly
+- [ ] Title and subtitle fade in on load
+- [ ] Cards animate when scrolling into view
+- [ ] WhatsApp button pulses continuously
+- [ ] Smooth transitions on all hover states
+
+### Contact
+- [ ] Phone link opens dialer: `tel:+34618312270`
+- [ ] Email link opens mail client: `mailto:info@jorcanvi.com`
+- [ ] WhatsApp links work: `https://wa.me/34618312270`
+- [ ] Social media icons have hover effects
+
+---
+
+## Common Issues & Solutions
+
+<AccordionGroup>
+  <Accordion title="Images not loading">
+    **Problem**: Gallery images don't appear
+    
+    **Solution**: 
+    - Check browser console for CORS errors
+    - Ensure you're using a local server (not opening files directly)
+    - Verify `galeria.json` path is correct in `main.js`
+    
+    The project uses Unsplash URLs which require internet connection.
+  </Accordion>
+
+  <Accordion title="JavaScript not working">
+    **Problem**: No interactivity, console shows errors
+    
+    **Solution**:
+    - Check if `main.js` is properly linked in `index.html:224`
+    - Verify script tag is at the end of `<body>`, not in `<head>`
+    - Clear browser cache (`Ctrl+Shift+Delete` or `Cmd+Shift+Delete`)
+    - Check for syntax errors in console
+  </Accordion>
+
+  <Accordion title="CSS styles not applied">
+    **Problem**: Page looks broken, no styling
+    
+    **Solution**:
+    - Verify `styles.css` path in `index.html:9`
+    - Check for CSS syntax errors
+    - Hard refresh: `Ctrl+Shift+R` (Windows/Linux) or `Cmd+Shift+R` (Mac)
+    - Ensure file structure is intact (css/ folder exists)
+  </Accordion>
+
+  <Accordion title="Icons not showing">
+    **Problem**: Font Awesome icons don't appear
+    
+    **Solution**:
+    - Check internet connection (Font Awesome loaded from CDN)
+    - Verify CDN link in `index.html:10`
+    - Check browser DevTools Network tab for failed requests
+    - Try alternative CDN or download Font Awesome locally
+  </Accordion>
+
+  <Accordion title="Mobile menu not working">
+    **Problem**: Hamburger menu doesn't toggle
+    
+    **Solution**:
+    - Check if JavaScript is enabled in browser
+    - Verify event listener in `main.js:70-73`
+    - Inspect element - check if `.active` class toggles
+    - Look for JavaScript errors in console
+  </Accordion>
+
+  <Accordion title="Smooth scrolling not working">
+    **Problem**: Navigation jumps instead of scrolling smoothly
+    
+    **Solution**:
+    - Check if `scroll-behavior: smooth` is in `css/styles.css:34`
+    - Verify browser supports smooth scrolling (modern browsers)
+    - Check if `scrollIntoView` has `behavior: 'smooth'` in `main.js:94-97`
+    - Try disabling browser extensions that might interfere
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Development Workflow
+
+Recommended workflow for making changes:
+
+<Steps>
+  <Step title="Start Local Server">
+    Use VS Code Live Server or your preferred method
+  </Step>
+
+  <Step title="Open DevTools">
+    Press `F12` or `Right-click → Inspect`
+    
+    Useful panels:
+    - **Elements**: Inspect HTML/CSS
+    - **Console**: View JavaScript logs/errors
+    - **Network**: Check resource loading
+    - **Application**: View storage/cache
+  </Step>
+
+  <Step title="Make Changes">
+    Edit files in your code editor:
+    - **HTML**: Modify content, structure
+    - **CSS**: Update styling, colors, layouts
+    - **JavaScript**: Change functionality, add features
+  </Step>
+
+  <Step title="Test Immediately">
+    With Live Server, changes appear instantly in the browser
+  </Step>
+
+  <Step title="Test Responsive Design">
+    Use DevTools Device Toolbar (`Ctrl+Shift+M` or `Cmd+Shift+M`)
+    
+    Test on:
+    - Mobile: 375px width
+    - Tablet: 768px width
+    - Desktop: 1200px width
+  </Step>
+
+  <Step title="Validate Code">
+    - **HTML**: Use [W3C Validator](https://validator.w3.org/)
+    - **CSS**: Use [CSS Validator](https://jigsaw.w3.org/css-validator/)
+    - **JavaScript**: Check console for errors
+  </Step>
+</Steps>
+
+---
+
+## Customization Quick Wins
+
+Easy changes you can make right away:
+
+### Change Color Theme
+
+Edit CSS variables in `css/styles.css:4-14`:
+
+```css
+:root {
+    --color-primary: #2d7a3e;      /* Main brand color */
+    --color-primary-dark: #1f5a2c; /* Darker shade */
+    --color-secondary: #f4a261;    /* Accent color */
+}
+```
+
+### Update Contact Information
+
+Edit phone numbers in `index.html:128-132`:
+
+```html
+<a href="tel:+34618312270" class="btn btn-primary">
+    <i class="fas fa-phone"></i> Llamar: +34 618 312 270
+</a>
+<a href="https://wa.me/34618312270" class="btn btn-whatsapp" target="_blank">
+    <i class="fab fa-whatsapp"></i> WhatsApp
+</a>
+```
+
+### Add More Gallery Images
+
+Add entries to `data/galeria.json:2-98`:
+
+```json
+{
+  "id": 13,
+  "titulo": "Nueva Imagen",
+  "descripcion": "Descripción de la imagen",
+  "categoria": "interior",
+  "url": "https://your-image-url.com/image.jpg",
+  "alt": "Texto alternativo descriptivo"
+}
+```
+
+### Modify Calendar Availability
+
+Update dates in `js/main.js:22-51`:
+
+```javascript
+const disponibilidadData = {
+    "2026-03-01": "libre",
+    "2026-03-02": "ocupado",
+    // Add more dates...
+};
+```
+
+<Info>
+  For detailed customization options, see the **Customization Guide** documentation.
+</Info>
+
+---
+
+## Next Steps
+
+Now that you have the project running:
+
+<CardGroup cols={2}>
+  <Card title="Explore Features" icon="compass" href="/features">
+    Learn about all 7 key features in detail
+  </Card>
+  <Card title="Project Structure" icon="folder-tree" href="/development/project-structure">
+    Understand how the code is organized
+  </Card>
+  <Card title="Customize Design" icon="palette" href="/development/customization">
+    Personalize colors, fonts, and content
+  </Card>
+  <Card title="Deploy Online" icon="rocket" href="/deployment/hosting-options">
+    Publish your site to the web
+  </Card>
+</CardGroup>
+
+---
+
+## Need Help?
+
+<Card title="Support" icon="life-ring">
+  If you encounter issues not covered in this guide:
+  
+  1. Check browser console for specific error messages
+  2. Verify all files are in correct locations
+  3. Ensure you're using a local server (not opening files directly)
+  4. Try a different browser to rule out browser-specific issues
+  5. Review the **Common Issues** section above
+</Card>
+
+<Tip>
+  **Pro Tip**: Keep the browser DevTools console open during development to catch errors immediately!
+</Tip>

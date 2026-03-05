@@ -1,0 +1,700 @@
+---
+title: 'Custom Domain Configuration'
+description: 'Learn how to configure a custom domain for your Casa Rural JORCANVI website'
+icon: 'globe'
+---
+
+## Overview
+
+A custom domain makes your website look more professional by replacing `username.github.io/repository-name` with your own domain like `casaruraljorcanvi.com`.
+
+<Info>
+  Custom domains work with all major static hosting platforms including GitHub Pages, Netlify, Vercel, and Cloudflare Pages.
+</Info>
+
+## Getting a Domain Name
+
+Before configuring a custom domain, you need to purchase one from a domain registrar.
+
+### Recommended Domain Registrars
+
+<CardGroup cols={2}>
+  <Card title="Namecheap" icon="tag">
+    **Price:** $8-12/year
+    
+    Popular choice with good prices and easy management. Includes free WHOIS privacy.
+    
+    [Visit Namecheap →](https://www.namecheap.com)
+  </Card>
+  
+  <Card title="Google Domains" icon="google">
+    **Price:** $12/year
+    
+    Simple interface, reliable service. Now part of Squarespace.
+    
+    [Visit Google Domains →](https://domains.google)
+  </Card>
+  
+  <Card title="Cloudflare Registrar" icon="cloud">
+    **Price:** At-cost pricing
+    
+    No markup pricing, includes free WHOIS privacy and DDoS protection.
+    
+    [Visit Cloudflare →](https://www.cloudflare.com/products/registrar)
+  </Card>
+  
+  <Card title="Porkbun" icon="pig">
+    **Price:** $5-10/year
+    
+    Budget-friendly option with good features. Free WHOIS privacy included.
+    
+    [Visit Porkbun →](https://porkbun.com)
+  </Card>
+</CardGroup>
+
+<Tip>
+  For a Spanish rural house, consider domains like:
+  - `casaruraljorcanvi.com`
+  - `jorcanvi.es` (Spanish domains available through most registrars)
+  - `jorcanvi-rural.com`
+</Tip>
+
+### Student Discounts
+
+<Note>
+  Students can get free domains and hosting through [GitHub Student Developer Pack](https://education.github.com/pack), which includes:
+  - Free `.me` domain for 1 year (from Namecheap)
+  - $50 credit for DigitalOcean
+  - Free SSL certificates
+</Note>
+
+---
+
+## DNS Basics
+
+Before configuring your domain, it's helpful to understand basic DNS concepts.
+
+### What is DNS?
+
+**DNS (Domain Name System)** translates human-readable domain names (like `casaruraljorcanvi.com`) into IP addresses that computers use to locate servers.
+
+### DNS Record Types
+
+<CardGroup cols={1}>
+  <Card title="A Record" icon="a">
+    **Address Record** - Points your domain to an IPv4 address
+    
+    Example: `casaruraljorcanvi.com` → `185.199.108.153`
+  </Card>
+  
+  <Card title="AAAA Record" icon="a">
+    **IPv6 Address Record** - Points your domain to an IPv6 address
+    
+    Example: `casaruraljorcanvi.com` → `2606:50c0:8000::153`
+  </Card>
+  
+  <Card title="CNAME Record" icon="link">
+    **Canonical Name Record** - Points your domain to another domain
+    
+    Example: `www.casaruraljorcanvi.com` → `username.github.io`
+  </Card>
+  
+  <Card title="TXT Record" icon="file-lines">
+    **Text Record** - Contains text information for verification
+    
+    Used for domain verification and email authentication
+  </Card>
+</CardGroup>
+
+<Warning>
+  DNS changes can take 24-48 hours to propagate globally, though they often take effect within a few hours.
+</Warning>
+
+---
+
+## Configuring Custom Domain for GitHub Pages
+
+This is the most common setup for student projects.
+
+### Step 1: Add Custom Domain in GitHub
+
+<Steps>
+  <Step title="Access Repository Settings">
+    1. Go to your GitHub repository
+    2. Click **Settings** → **Pages**
+  </Step>
+  
+  <Step title="Enter Custom Domain">
+    Under **Custom domain**, enter your domain name:
+    - For apex domain: `casaruraljorcanvi.com`
+    - For subdomain: `www.casaruraljorcanvi.com`
+    
+    <Tip>
+      It's recommended to configure both the apex domain and `www` subdomain for maximum compatibility.
+    </Tip>
+  </Step>
+  
+  <Step title="Save Configuration">
+    Click **Save**. This creates a `CNAME` file in your repository.
+    
+    <Note>
+      Don't delete the `CNAME` file from your repository - it's required for GitHub Pages to serve your custom domain.
+    </Note>
+  </Step>
+</Steps>
+
+### Step 2: Configure DNS Records
+
+Now configure DNS records with your domain registrar.
+
+<CardGroup cols={1}>
+  <Card title="Option A: Apex Domain (Recommended)" icon="1">
+    Configure your root domain (`casaruraljorcanvi.com`):
+    
+    **Add A Records:**
+    ```text
+    Type: A
+    Name: @ (or leave blank)
+    Value: 185.199.108.153
+    TTL: 3600
+    
+    Type: A
+    Name: @
+    Value: 185.199.109.153
+    TTL: 3600
+    
+    Type: A
+    Name: @
+    Value: 185.199.110.153
+    TTL: 3600
+    
+    Type: A
+    Name: @
+    Value: 185.199.111.153
+    TTL: 3600
+    ```
+    
+    **Add CNAME Record for www:**
+    ```text
+    Type: CNAME
+    Name: www
+    Value: username.github.io
+    TTL: 3600
+    ```
+  </Card>
+  
+  <Card title="Option B: Subdomain Only" icon="2">
+    Configure only a subdomain (`www.casaruraljorcanvi.com`):
+    
+    **Add CNAME Record:**
+    ```text
+    Type: CNAME
+    Name: www
+    Value: username.github.io
+    TTL: 3600
+    ```
+    
+    <Warning>
+      Replace `username` with your actual GitHub username.
+    </Warning>
+  </Card>
+</CardGroup>
+
+### DNS Configuration by Registrar
+
+Each registrar has a slightly different interface. Here are guides for popular ones:
+
+<CodeGroup>
+```text Namecheap
+1. Log in to Namecheap
+2. Go to Domain List → Manage
+3. Click "Advanced DNS" tab
+4. Click "Add New Record"
+5. Add the A and CNAME records shown above
+6. Save changes
+```
+
+```text Google Domains
+1. Log in to Google Domains
+2. Select your domain
+3. Click "DNS" in the left sidebar
+4. Scroll to "Custom resource records"
+5. Add the A and CNAME records shown above
+6. Click "Add"
+```
+
+```text Cloudflare
+1. Log in to Cloudflare
+2. Select your domain
+3. Go to "DNS" → "Records"
+4. Click "Add record"
+5. Add the A and CNAME records shown above
+6. Set Proxy status to "DNS only" (grey cloud)
+```
+
+```text Porkbun
+1. Log in to Porkbun
+2. Go to Domain Management
+3. Click "DNS" for your domain
+4. Add the A and CNAME records shown above
+5. Click "Submit"
+```
+</CodeGroup>
+
+### Step 3: Verify DNS Configuration
+
+<Steps>
+  <Step title="Wait for DNS Propagation">
+    DNS changes typically take 15 minutes to 48 hours to propagate. Be patient!
+  </Step>
+  
+  <Step title="Check DNS Records">
+    Use online tools to verify your DNS configuration:
+    
+    - [DNS Checker](https://dnschecker.org) - Check global DNS propagation
+    - [What's My DNS](https://www.whatsmydns.net) - View DNS records worldwide
+    - Command line: `nslookup casaruraljorcanvi.com`
+  </Step>
+  
+  <Step title="Verify in GitHub">
+    Go back to your repository **Settings** → **Pages**
+    
+    You should see: "DNS check successful"
+    
+    <Warning>
+      If you see "DNS check unsuccessful," wait longer for DNS propagation or verify your records are correct.
+    </Warning>
+  </Step>
+</Steps>
+
+### Step 4: Enable HTTPS
+
+<Steps>
+  <Step title="Wait for DNS Verification">
+    GitHub must verify your DNS before issuing an SSL certificate
+  </Step>
+  
+  <Step title="Enforce HTTPS">
+    In **Settings** → **Pages**, check the box:
+    
+    ✅ **Enforce HTTPS**
+    
+    <Info>
+      GitHub automatically provisions a free SSL certificate from Let's Encrypt. This may take a few hours.
+    </Info>
+  </Step>
+  
+  <Step title="Verify HTTPS">
+    Visit `https://casaruraljorcanvi.com` - you should see a padlock icon in the browser
+  </Step>
+</Steps>
+
+<Tip>
+  Always use HTTPS for security and better SEO rankings.
+</Tip>
+
+---
+
+## Configuring Custom Domain for Other Platforms
+
+### Netlify
+
+<Steps>
+  <Step title="Access Domain Settings">
+    1. Log in to Netlify
+    2. Select your site
+    3. Go to **Site settings** → **Domain management**
+  </Step>
+  
+  <Step title="Add Custom Domain">
+    1. Click **Add custom domain**
+    2. Enter your domain: `casaruraljorcanvi.com`
+    3. Click **Verify**
+  </Step>
+  
+  <Step title="Configure DNS">
+    Netlify will provide DNS records. Add these to your registrar:
+    
+    ```text
+    Type: A
+    Name: @
+    Value: 75.2.60.5
+    
+    Type: CNAME
+    Name: www
+    Value: your-site.netlify.app
+    ```
+    
+    Or use Netlify DNS (recommended):
+    1. Click **Set up Netlify DNS**
+    2. Add nameservers to your domain registrar
+  </Step>
+  
+  <Step title="Enable HTTPS">
+    Netlify automatically provisions SSL certificates. Click **Verify DNS configuration** to activate.
+  </Step>
+</Steps>
+
+<Info>
+  Netlify offers automatic SSL certificate renewal and free CDN with custom domains.
+</Info>
+
+---
+
+### Vercel
+
+<Steps>
+  <Step title="Access Domain Settings">
+    1. Log in to Vercel
+    2. Select your project
+    3. Go to **Settings** → **Domains**
+  </Step>
+  
+  <Step title="Add Domain">
+    1. Enter your domain: `casaruraljorcanvi.com`
+    2. Click **Add**
+  </Step>
+  
+  <Step title="Configure DNS">
+    Vercel provides DNS records:
+    
+    ```text
+    Type: A
+    Name: @
+    Value: 76.76.21.21
+    
+    Type: CNAME
+    Name: www
+    Value: cname.vercel-dns.com
+    ```
+    
+    Add these to your domain registrar's DNS settings.
+  </Step>
+  
+  <Step title="Verify and Wait">
+    Vercel automatically verifies DNS and provisions SSL certificates. This usually takes 5-10 minutes.
+  </Step>
+</Steps>
+
+<Tip>
+  Vercel supports automatic redirects from `www` to apex domain (or vice versa).
+</Tip>
+
+---
+
+### Cloudflare Pages
+
+<Steps>
+  <Step title="Add Domain">
+    1. Go to your Cloudflare Pages project
+    2. Select **Custom domains**
+    3. Click **Set up a custom domain**
+  </Step>
+  
+  <Step title="Domain Already on Cloudflare">
+    If your domain is already managed by Cloudflare:
+    1. Select your domain from the dropdown
+    2. Cloudflare automatically configures DNS
+    3. SSL is automatically enabled
+  </Step>
+  
+  <Step title="Domain Not on Cloudflare">
+    If your domain is elsewhere:
+    1. Add your domain to Cloudflare (free)
+    2. Change nameservers at your registrar to Cloudflare's nameservers
+    3. Wait for DNS propagation (24-48 hours)
+    4. Return to Pages and add custom domain
+  </Step>
+</Steps>
+
+<Note>
+  Cloudflare offers the best integration if you transfer your domain's DNS management to Cloudflare. You get free DDoS protection, caching, and analytics.
+</Note>
+
+---
+
+## Email Configuration (Optional)
+
+Set up professional email addresses like `info@casaruraljorcanvi.com`.
+
+### Free Email Forwarding
+
+<CardGroup cols={2}>
+  <Card title="Cloudflare Email Routing" icon="envelope">
+    **Free** email forwarding (if using Cloudflare DNS)
+    
+    Forward `info@casaruraljorcanvi.com` to your Gmail
+  </Card>
+  
+  <Card title="ImprovMX" icon="envelope">
+    **Free** for personal use
+    
+    Forward unlimited email addresses to your existing email
+  </Card>
+</CardGroup>
+
+### Setting up Email Forwarding with Cloudflare
+
+<Steps>
+  <Step title="Enable Email Routing">
+    1. Go to Cloudflare dashboard
+    2. Select your domain
+    3. Click **Email** → **Email Routing**
+    4. Click **Get started**
+  </Step>
+  
+  <Step title="Add Destination">
+    1. Enter your personal email address
+    2. Verify the email (check your inbox)
+  </Step>
+  
+  <Step title="Create Forwarding Rule">
+    1. Click **Create address**
+    2. Enter: `info@casaruraljorcanvi.com`
+    3. Select your verified destination
+    4. Click **Save**
+  </Step>
+  
+  <Step title="Test">
+    Send a test email to `info@casaruraljorcanvi.com` - it should arrive in your personal inbox
+  </Step>
+</Steps>
+
+---
+
+## Subdomain Configuration
+
+Create subdomains for different sections of your project.
+
+### Common Subdomain Uses
+
+<CardGroup cols={2}>
+  <Card title="blog.casaruraljorcanvi.com" icon="blog">
+    Separate blog or news section
+  </Card>
+  
+  <Card title="reservas.casaruraljorcanvi.com" icon="calendar">
+    Booking or reservation system
+  </Card>
+  
+  <Card title="galeria.casaruraljorcanvi.com" icon="images">
+    Photo gallery
+  </Card>
+  
+  <Card title="en.casaruraljorcanvi.com" icon="language">
+    English language version
+  </Card>
+</CardGroup>
+
+### Adding a Subdomain
+
+<Steps>
+  <Step title="Create Subdomain Project">
+    Deploy your subdomain content to a separate repository or folder
+  </Step>
+  
+  <Step title="Add DNS Record">
+    Add a CNAME record:
+    
+    ```text
+    Type: CNAME
+    Name: blog (or your subdomain name)
+    Value: username.github.io
+    TTL: 3600
+    ```
+  </Step>
+  
+  <Step title="Configure in Hosting Platform">
+    Add the subdomain in your hosting platform's custom domain settings
+  </Step>
+</Steps>
+
+---
+
+## Troubleshooting
+
+### Common Issues and Solutions
+
+<CardGroup cols={1}>
+  <Card title="DNS Check Unsuccessful" icon="triangle-exclamation">
+    **Symptoms:** GitHub shows "DNS check unsuccessful"
+    
+    **Solutions:**
+    - Wait 24-48 hours for DNS propagation
+    - Verify A records point to correct GitHub IPs
+    - Check for typos in DNS records
+    - Remove conflicting DNS records (old A or CNAME records)
+    - Try using `nslookup` or `dig` to check DNS: `nslookup casaruraljorcanvi.com`
+  </Card>
+  
+  <Card title="HTTPS Not Available" icon="lock">
+    **Symptoms:** "HTTPS not available" or certificate errors
+    
+    **Solutions:**
+    - Wait for DNS propagation (must complete first)
+    - Uncheck and re-check "Enforce HTTPS" in Settings
+    - Wait up to 24 hours for certificate provisioning
+    - Verify your domain is accessible via HTTP first
+    - Check that you don't have conflicting CAA DNS records
+  </Card>
+  
+  <Card title="Domain Shows Old Content" icon="clock-rotate-left">
+    **Symptoms:** Website shows old content or wrong page
+    
+    **Solutions:**
+    - Clear browser cache (Ctrl+Shift+R)
+    - Check in incognito/private browsing mode
+    - Clear DNS cache: `ipconfig /flushdns` (Windows) or `sudo dscacheutil -flushcache` (Mac)
+    - Wait for CDN cache to expire (15 minutes - 1 hour)
+    - Check that CNAME file exists in repository
+  </Card>
+  
+  <Card title="www Not Working" icon="w">
+    **Symptoms:** `www.casaruraljorcanvi.com` doesn't work but apex domain does
+    
+    **Solutions:**
+    - Add CNAME record for www subdomain
+    - Verify CNAME points to username.github.io (not casaruraljorcanvi.com)
+    - Wait for DNS propagation
+    - Check DNS with: `nslookup www.casaruraljorcanvi.com`
+  </Card>
+  
+  <Card title="ERR_TOO_MANY_REDIRECTS" icon="rotate">
+    **Symptoms:** Browser shows redirect error
+    
+    **Solutions:**
+    - If using Cloudflare, set SSL mode to "Full" or "Full (strict)"
+    - Remove redirect rules from Cloudflare Page Rules
+    - Check for conflicting redirect rules in your hosting platform
+    - Clear browser cookies and cache
+  </Card>
+</CardGroup>
+
+### DNS Diagnostic Tools
+
+Use these tools to diagnose DNS issues:
+
+<CodeGroup>
+```bash Command Line Tools
+# Check DNS A records
+nslookup casaruraljorcanvi.com
+
+# Check with specific DNS server
+nslookup casaruraljorcanvi.com 8.8.8.8
+
+# Detailed DNS information
+dig casaruraljorcanvi.com
+
+# Check CNAME records
+dig www.casaruraljorcanvi.com CNAME
+
+# Trace DNS propagation
+dig +trace casaruraljorcanvi.com
+```
+
+```bash Windows
+# Flush DNS cache
+ipconfig /flushdns
+
+# Display DNS cache
+ipconfig /displaydns
+
+# Check DNS
+nslookup casaruraljorcanvi.com
+```
+
+```bash Mac/Linux
+# Flush DNS cache (Mac)
+sudo dscacheutil -flushcache
+sudo killall -HUP mDNSResponder
+
+# Flush DNS cache (Linux)
+sudo systemd-resolve --flush-caches
+
+# Check DNS
+dig casaruraljorcanvi.com
+```
+</CodeGroup>
+
+### Online DNS Checkers
+
+- [DNS Checker](https://dnschecker.org) - Check DNS propagation globally
+- [What's My DNS](https://www.whatsmydns.net) - View DNS records worldwide
+- [MxToolbox](https://mxtoolbox.com) - Comprehensive DNS diagnostics
+- [DNS Propagation Checker](https://www.dnspropagation.net) - Real-time propagation status
+
+---
+
+## Domain Maintenance
+
+### Regular Tasks
+
+<Steps>
+  <Step title="Renew Domain Annually">
+    Set up automatic renewal to avoid losing your domain
+  </Step>
+  
+  <Step title="Monitor SSL Certificate">
+    Hosting platforms automatically renew SSL certificates, but verify they're working
+  </Step>
+  
+  <Step title="Check DNS Records">
+    Periodically verify DNS records haven't been accidentally modified
+  </Step>
+  
+  <Step title="Update Contact Information">
+    Keep registrar contact information current
+  </Step>
+</Steps>
+
+<Warning>
+  Enable auto-renewal on your domain registrar to prevent accidental expiration. Recovering an expired domain can be expensive.
+</Warning>
+
+---
+
+## Best Practices
+
+<CardGroup cols={2}>
+  <Card title="Use HTTPS Always" icon="lock">
+    Always enforce HTTPS for security and SEO benefits
+  </Card>
+  
+  <Card title="Configure Both www and Apex" icon="globe">
+    Set up both `casaruraljorcanvi.com` and `www.casaruraljorcanvi.com` with redirect
+  </Card>
+  
+  <Card title="Enable WHOIS Privacy" icon="shield">
+    Protect your personal information from public WHOIS databases
+  </Card>
+  
+  <Card title="Use Short, Memorable Domains" icon="brain">
+    Choose domains that are easy to spell and remember
+  </Card>
+  
+  <Card title="Set Up Email Forwarding" icon="envelope">
+    Create professional email addresses even if just forwarding
+  </Card>
+  
+  <Card title="Document Your Setup" icon="file-lines">
+    Keep notes about your DNS configuration for future reference
+  </Card>
+</CardGroup>
+
+---
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="GitHub Pages Guide" icon="github" href="/deployment/github-pages">
+    Complete deployment guide for GitHub Pages
+  </Card>
+  
+  <Card title="Hosting Options" icon="server" href="/deployment/hosting-options">
+    Compare different hosting platforms
+  </Card>
+</CardGroup>
+
+<Tip>
+  Once your custom domain is configured, update all your links and references to use the new domain. Don't forget to update your portfolio, resume, and social media profiles!
+</Tip>

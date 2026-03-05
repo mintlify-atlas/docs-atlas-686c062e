@@ -1,0 +1,260 @@
+---
+title: 'CSS Variables Reference'
+description: 'Complete reference of CSS custom properties used throughout the Casa Rural JORCANVI website'
+icon: 'palette'
+---
+
+# CSS Variables Reference
+
+This page documents all CSS custom properties (CSS variables) defined in the project. These variables are defined in the `:root` selector in `css/styles.css` and can be used throughout the entire application for consistent styling.
+
+## Color Variables
+
+The color system uses a semantic naming convention to ensure consistency across the application.
+
+### Primary Colors
+
+<ParamField path="--color-primary" type="color" default="#2d7a3e">
+  Main brand color used for primary actions, buttons, and key UI elements. This green color represents the natural rural environment.
+  
+  ```css
+  background: var(--color-primary);
+  ```
+</ParamField>
+
+<ParamField path="--color-primary-dark" type="color" default="#1f5a2c">
+  Darker shade of the primary color used for hover states and emphasis.
+  
+  ```css
+  .btn-primary:hover {
+    background: var(--color-primary-dark);
+  }
+  ```
+</ParamField>
+
+### Accent Colors
+
+<ParamField path="--color-secondary" type="color" default="#f4a261">
+  Secondary brand color used for complementary elements and highlights.
+  
+  ```css
+  border-color: var(--color-secondary);
+  ```
+</ParamField>
+
+<ParamField path="--color-accent" type="color" default="#e76f51">
+  Accent color for call-to-action elements and important highlights.
+  
+  ```css
+  color: var(--color-accent);
+  ```
+</ParamField>
+
+### Neutral Colors
+
+<ParamField path="--color-light" type="color" default="#f8f9fa">
+  Light background color used for sections and cards.
+  
+  ```css
+  .galeria {
+    background: var(--color-light);
+  }
+  ```
+</ParamField>
+
+<ParamField path="--color-dark" type="color" default="#212529">
+  Dark color for text and dark backgrounds.
+  
+  ```css
+  body {
+    color: var(--color-dark);
+  }
+  ```
+</ParamField>
+
+<ParamField path="--color-gray" type="color" default="#6c757d">
+  Gray color for secondary text and subtle elements.
+  
+  ```css
+  .footer-copy {
+    color: var(--color-gray);
+  }
+  ```
+</ParamField>
+
+<ParamField path="--color-white" type="color" default="#ffffff">
+  Pure white color for backgrounds and text on dark elements.
+  
+  ```css
+  background: var(--color-white);
+  ```
+</ParamField>
+
+### Status Colors
+
+<ParamField path="--color-success" type="color" default="#28a745">
+  Success/available status color used in the booking calendar for available dates.
+  
+  ```css
+  .dia.libre {
+    background: rgba(40, 167, 69, 0.2);
+    color: var(--color-success);
+  }
+  ```
+</ParamField>
+
+<ParamField path="--color-danger" type="color" default="#dc3545">
+  Danger/occupied status color used in the booking calendar for booked dates.
+  
+  ```css
+  .dia.ocupado {
+    background: rgba(220, 53, 69, 0.2);
+    color: var(--color-danger);
+  }
+  ```
+</ParamField>
+
+## Typography Variables
+
+<ParamField path="--font-primary" type="font-family" default="'Segoe UI', Tahoma, Geneva, Verdana, sans-serif">
+  Primary font family used for body text and general content.
+  
+  ```css
+  body {
+    font-family: var(--font-primary);
+  }
+  ```
+</ParamField>
+
+<ParamField path="--font-heading" type="font-family" default="'Georgia', serif">
+  Serif font family used for headings and titles to add elegance.
+  
+  ```css
+  .section-title {
+    font-family: var(--font-heading);
+  }
+  ```
+</ParamField>
+
+## Effect Variables
+
+<ParamField path="--transition" type="transition" default="all 0.3s ease">
+  Standard transition effect applied to interactive elements for smooth animations.
+  
+  ```css
+  .btn {
+    transition: var(--transition);
+  }
+  ```
+</ParamField>
+
+<ParamField path="--shadow" type="box-shadow" default="0 4px 6px rgba(0, 0, 0, 0.1)">
+  Standard box shadow for cards and elevated elements.
+  
+  ```css
+  #header.scrolled {
+    box-shadow: var(--shadow);
+  }
+  ```
+</ParamField>
+
+<ParamField path="--shadow-lg" type="box-shadow" default="0 10px 25px rgba(0, 0, 0, 0.2)">
+  Larger box shadow for hover states and more prominent elevation.
+  
+  ```css
+  .btn-primary:hover {
+    box-shadow: var(--shadow-lg);
+  }
+  ```
+</ParamField>
+
+## Usage Examples
+
+<Accordion title="Example: Creating a Custom Button">
+  ```css
+  .custom-button {
+    background: var(--color-primary);
+    color: var(--color-white);
+    transition: var(--transition);
+    box-shadow: var(--shadow);
+  }
+  
+  .custom-button:hover {
+    background: var(--color-primary-dark);
+    box-shadow: var(--shadow-lg);
+  }
+  ```
+</Accordion>
+
+<Accordion title="Example: Status Indicator">
+  ```css
+  .status-available {
+    background: var(--color-success);
+    color: var(--color-white);
+  }
+  
+  .status-booked {
+    background: var(--color-danger);
+    color: var(--color-white);
+  }
+  ```
+</Accordion>
+
+<Accordion title="Example: Card Component">
+  ```css
+  .card {
+    background: var(--color-white);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+  }
+  
+  .card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-5px);
+  }
+  ```
+</Accordion>
+
+## Best Practices
+
+<Tip>
+  Always use CSS variables instead of hardcoded color values to maintain consistency and make theme changes easier.
+</Tip>
+
+<Note>
+  All color variables support transparency through `rgba()` or by using opacity properties. For example: `background: rgba(var(--color-primary), 0.5);` won't work directly. Instead, use opacity or define transparent variants.
+</Note>
+
+<Info>
+  The transition variable (`--transition`) is applied to most interactive elements to provide a consistent user experience across the application.
+</Info>
+
+## Variable Categories Summary
+
+<CardGroup cols={2}>
+  <Card title="Colors" icon="palette">
+    9 color variables covering primary, accent, neutral, and status colors
+  </Card>
+  
+  <Card title="Typography" icon="font">
+    2 font family variables for body text and headings
+  </Card>
+  
+  <Card title="Effects" icon="wand-magic-sparkles">
+    3 effect variables for transitions and shadows
+  </Card>
+  
+  <Card title="Total Variables" icon="hashtag">
+    14 CSS custom properties defined in `:root`
+  </Card>
+</CardGroup>
+
+## Source Location
+
+All CSS variables are defined in:
+
+```
+source/css/styles.css:4-22
+```
+
+For implementation details and usage throughout the application, refer to the complete stylesheet.
